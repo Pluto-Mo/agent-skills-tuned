@@ -38,7 +38,7 @@ Locate the active workspace's transcripts before fanning out. By default use onl
 - **Codex:** `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`. Keep only files whose first line has `payload.cwd` equal to the workspace path.
 - **Other harnesses:** the harness's session directory for this workspace.
 
-Survey recent agent conversations within that scope for recurring patterns. Run parallel miners across slices of history (e.g. the last 4-6 weeks, split into 3 slices so each has enough material), as read-only hc agents per the routing table in **hc-dispatch**, or as fresh built-in contexts when the user asks to keep the run in this session. Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
+Survey recent agent conversations within that scope for recurring patterns. Run parallel miners across slices of history (e.g. the last 4-6 weeks, split into 3 slices so each has enough material), as read-only hc agents per the routing table in **hc-dispatch** (never built-in subagents). Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)

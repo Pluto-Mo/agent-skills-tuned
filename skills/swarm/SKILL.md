@@ -31,7 +31,7 @@ Start all N workers as hc terminals per **hc-dispatch**, each in its own worktre
 
 When a worker must start from a non-default branch, create its worktree from that branch.
 
-**No hc available.** Fall back per the last section of hc-dispatch: run the workers yourself one after another, or as built-in subagents only as a last resort, and say so.
+**No hc available.** Fall back per the last section of hc-dispatch: run the workers yourself one after another and say so. Never fall back to built-in subagents.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
