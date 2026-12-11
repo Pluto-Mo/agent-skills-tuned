@@ -68,6 +68,19 @@ One document, one mode. Don't mix modes. Split and link instead.
 ## Voice and repo specifics
 
 - Apply the **unslop** skill to every doc this skill touches. That skill owns the slop-pattern catalog: AI vocabulary, filler, hedging, formatting tells.
-- PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them. A PR body is a briefing that a reviewer can read in under a minute. Do not paste swarm logs, SHA lists, or metric tables. Link them.
-- Product UI strings are not documentation. Use your product's copy guidelines for those.
+- PR descriptions follow the **pr** skill (Chinese title, why-only body). Commit messages stay English Conventional Commits with the why in the body. Every layer except Diátaxis applies to both. Do not paste swarm logs, SHA lists, or metric tables. Link them.
+- Product UI strings are not documentation. Use your product's copy guidelines for those (for career-agent-stack, `shell/src/ui/DESIGN.md`).
 - Indent code snippets with tabs. Write real paths. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
+
+## 写中文时
+
+上面四层照样适用，句子规则换成中文的对应写法：
+
+- 一句一事。指令句不超过约 40 字，其他句子不超过约 60 字；超了就拆。
+- 条件、警告放在它管的那一步前面。常见情况写在前面。
+- 对读者称「你」。指令写成祈使句，不用「请」「只需」「简单地」「轻松」。
+- 「这」「它」「该」只指一个明确的东西，不指一整句话。
+- 一个东西一个名字，全文一致，用 `GLOSSARY.md` 里的词。
+- 不用分号和斜杠；括号里的内容自成一句或一个完整短语。
+- 标题写结论，不写「概述」「说明」这类空标题。
+- 中文 AI 腔按 **unslop** 的「中文」一节删。
