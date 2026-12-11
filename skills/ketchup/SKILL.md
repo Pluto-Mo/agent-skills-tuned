@@ -20,7 +20,7 @@ One call can cover many items, such as each PR in a set awaiting merge. For each
 
 ## Write the reply
 
-Spend words on the calls, not on the story. Keep what happened under 150 Chinese characters, not counting pictures, and shorter when less happened. Leave out work that changed nothing for the user. Give each item about 50 Chinese characters. The reply grows with the number of items: two items need well under 250 characters in all, not counting pictures, and thirty need far more. Never cut items or shrink them to stay under a word count: no count in place of a list, and no link in place of an item. A link can add depth, but the reply alone must be enough to decide.
+Spend words on the calls, not on the story. Keep what happened to a few short sentences, shorter when less happened. Leave out work that changed nothing for the user. Give each item one or two sentences. The reply grows with the number of items, not with the story around them. Never cut items or shrink them to stay under a word count: no count in place of a list, and no link in place of an item. A link can add depth, but the reply alone must be enough to decide.
 
 Open with one short sentence that names what waits on the user, or says nothing does. The action items give the detail. If nothing happened and nothing waits on the user, say so and stop.
 
