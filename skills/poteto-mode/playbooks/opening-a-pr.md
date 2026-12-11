@@ -8,4 +8,4 @@ Before opening, get an independent review from a fresh hc session on another ven
 
 Title: one Chinese sentence. Body: only what the code does not show, per the **pr** skill: why the change, the evidence it rests on, the alternatives rejected, what is known and not done. No real names, phone numbers, emails, passwords or keys. Put logs and long tables in a file or comment and link them.
 
-Open the PR ready for review (`gh pr create` without `--draft`) on the project's PR repo. Opening a PR does not start a babysit, and never merges: merging needs the user's explicit go.
+Open the PR ready for review (`gh pr create` without `--draft`) on the project's PR repo. Opening a PR does not start a babysit. Merge once the independent review passed and verification ran (per the project's AGENTS.md).

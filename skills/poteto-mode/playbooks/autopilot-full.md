@@ -1,6 +1,6 @@
 ### Autopilot-full
 
-**Use only when the user explicitly granted merging for this queue; otherwise run Autopilot-stack. Owners and verifiers are hc agents in their own worktrees per hc-dispatch (Codex/Kimi build, Agy/Codex verify), not Cursor cloud agents; the decision trail lives in `.hoshin/` per show-me-your-work.**
+**Merging is ours once review and verification pass (per the project's AGENTS.md); use Autopilot-stack when the user says to hold merges. Owners and verifiers are hc agents in their own worktrees per hc-dispatch (Codex/Kimi build, Agy/Codex verify), not Cursor cloud agents; the decision trail lives in `.hoshin/` per show-me-your-work.**
 
 **You own the verdicts, never the PRs. One owner carries each PR from build to merge, and nothing merges until your swarm, which never wrote the code, has proven the code that lands.**
 

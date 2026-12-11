@@ -1,6 +1,6 @@
 ### Shipping
 
-**Merging needs the user's explicit go (AGENTS.md red line). Without it, stop at the verified run and list it for the user, as Autopilot-stack does. Verifiers are fresh hc sessions on another vendor's model per hc-dispatch, not Cursor cloud agents.**
+**Merge yourself once the PR passed an independent cross-vendor review and its verification ran (per the project's AGENTS.md). If the environment blocks a merge, list the PR for the user instead of bypassing. Verifiers are fresh hc sessions on another vendor's model per hc-dispatch, not Cursor cloud agents.**
 
 **You own what lands. Verify each PR independently, land only the verified run from the root, then keep your hands off the stack.**
 
