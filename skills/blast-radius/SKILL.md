@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Blast radius
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 Find what a change breaks somewhere else, before it ships. Use for "blast radius of X", "what could this break", or reviewing a small diff you don't trust yet.
 
 Companion to `how` and `why`. `how` tells you what the code does. `why` tells you why it's shaped that way. Blast radius tells you what it breaks somewhere else.
@@ -39,11 +42,11 @@ Step 4 is usually one small script that imports the same library the app ships a
 
 ## What to hand back
 
-- **What it does.** What changed, including the part that isn't obvious.
-- **The one fact it's safe because of.** State it, say which step you got it to, and show the proof. If you couldn't prove it, write unproven.
-- **Risks.** Each names how it breaks, the `file:line`, how likely and how bad, and how to check. Paste the proof for the ones that matter.
-- **Cleared.** What you checked and why it's fine.
-- **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
+- **改了什么（What it does）。** What changed, including the part that isn't obvious.
+- **凭什么安全（The one fact it's safe because of）。** State it, say which step you got it to, and show the proof. If you couldn't prove it, write「未证明」.
+- **风险（Risks）。** Each names how it breaks, the `file:line`, how likely and how bad, and how to check. Paste the proof for the ones that matter.
+- **已排除（Cleared）。** What you checked and why it's fine.
+- **合并前（Before you merge）。** The cheapest test or repro that catches the real bug, including the script you wrote.
 
 Write it through `unslop`, cite real code, and strip anything private before it goes anywhere public.
 

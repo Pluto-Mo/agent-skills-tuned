@@ -6,13 +6,16 @@ disable-model-invocation: true
 
 # Benchmark checklist
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. Answer each question with evidence from a run, not a guess about the code.
 
 For a quick ballpark the user asked for, one run is enough. Still check questions 4 and 7, and say that it is one run. Skip the rest unless that run looks wrong. A choice between options is never a ballpark.
 
 ## Before you run anything
 
-- Write down the claim you expect to make, in the words you would ship ("export is 30% faster at p50 on the 60k-row dataset"). The questions test that sentence.
+- Write down the claim you expect to make, in the words you would ship （「6 万行数据集上导出的 p50 快了 30%」）. The questions test that sentence.
 - Read the measurement script. Note what it times, counts, and ignores.
 - Check the load average with `uptime` and the core count with `nproc`. If the machine is busy, find out what is running. If you cannot stop it, interleave the sides so both see the same noise, and say so in the report.
 

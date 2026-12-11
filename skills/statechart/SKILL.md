@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Statechart
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the operator's words.
 
 ## Run

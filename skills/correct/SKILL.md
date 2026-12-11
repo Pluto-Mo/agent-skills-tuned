@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Correct
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
 
 Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.

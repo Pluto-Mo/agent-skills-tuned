@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Figure it out
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 When the task matches no playbook, design one. The deliverable before any code is the workflow itself: a sequence of phases that scales rigor to the task, runs the scientific method, and leaves a decision trail a human can audit after stepping away.
 
 ## Start

@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # No prose
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 Audit unstructured agent-facing text in scope, replace enforceable rules with executable code, types, lints, or tests, and keep only prose that proves its value under blinded ablation.
 
 Scope defaults to the repository root, or to the directories and files the caller names.

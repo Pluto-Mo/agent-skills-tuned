@@ -4,6 +4,9 @@ description: "对一次 coding session 做 retrospective。"
 disable-model-invocation: true
 ---
 
+
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
 用户要求做一次 **retrospective**。你要针对 coding agent 的 **environment** 提出改进建议，以改善未来的运行结果。
 
 ## 步骤

@@ -4,13 +4,15 @@ description: "Make a task deeper, not bigger, then rewrite the prompt. Use for /
 disable-model-invocation: true
 ---
 
-I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
+我要的是这件事更深的版本，不是更大的版本。改写之前，先做四件事：
 
-1. Say what a top professional in this field would do here that I'm not asking for.
-2. Name the rawest material they would start from instead of what has already been digested for me.
-3. Name the specific methods and tools they would use.
-4. Say what, other than you or me, would show the result is right.
+1. 说出这个领域的顶尖从业者在这里会做、而我没要求的事。
+2. 说出他们会从哪份最原始的材料起步，而不是从已经替我消化过的东西起步。
+3. 说出他们会用的具体方法和工具。
+4. 说出除了你和我之外，还有什么能证明结果是对的。
 
-Then rewrite my prompt to ask for exactly that.
+然后把我的提示词改写成恰好要求这些的版本。
 
-Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option based on what it observed. Leave product or preference choices that no experiment can settle for me to make.
+改写后的提示词要让执行的代理：凡是实验能定的选择，先做原型，根据观察到的结果推荐一个；只有没有实验能定的产品或偏好选择，才留给我。
+
+全部用中文写。

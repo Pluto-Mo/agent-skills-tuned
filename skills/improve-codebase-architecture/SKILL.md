@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # 改进代码库架构
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 暴露 architectural friction，并提出 **deepening opportunities**：把 shallow modules 变成 deep modules 的 refactors。目标是 testability 和 AI-navigability。
 
 这个命令由项目的 domain model 提供信息，并建立在共享 design vocabulary 上：

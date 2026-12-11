@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Technical writing
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 Write so a tired engineer understands on the first read.
 
 - Cut every word that does no work.

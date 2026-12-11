@@ -6,6 +6,9 @@ disable-model-invocation: true
 
 # Interrogate
 
+**输出用中文**（回复、报告、写出的文档）；文件路径、命令、代码标识符保持原样。
+
+
 Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings. Do not apply fixes.
 
 ## Frame
@@ -26,6 +29,6 @@ Skip arena Phases C, D, and E. Adversaries find different failures, so the verdi
 
 ## Output
 
-- **Intent**: the restatement.
-- **Findings**: for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say "no verified findings" when none survive.
-- **Dropped**: for each adversary, the count of dropped findings and why.
+- **意图**：the restatement.
+- **发现**：for each verified finding, the command, its output, how it breaks the intent, and the adversaries that found it. Say「没有核实成立的发现」when none survive.
+- **丢弃**：for each adversary, the count of dropped findings and why.
