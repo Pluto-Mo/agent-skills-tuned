@@ -2,7 +2,7 @@
 
 在单一路由上生成**几种差异很大的 UI variations**，并通过浮动底栏切换。用户在浏览器里来回切换 variants，选中一个（或从每个里面偷一部分），然后把其余部分丢掉。
 
-如果问题是 logic/state，而不是东西应该长什么样，这是错误分支。使用 [LOGIC.md](LOGIC.md)。
+如果问题是 logic/state，而不是东西应该长什么样，这是错误分支。使用 [prototype-logic.md](prototype-logic.md)。
 
 ## 何时适合这个形状
 
@@ -97,7 +97,7 @@ Behaviour：
 
 ### 6. 捕获答案并清理
 
-一旦某个 variant 胜出，capture answer（哪个胜出以及为什么），再按 [SKILL](SKILL.md) 描述的方式 capture prototype。把 winner 折进真实 code，其余内容移到 throwaway branch，不要进入 main：
+一旦某个 variant 胜出，capture answer（哪个胜出以及为什么），再按 [Prototype playbook](prototype.md) 的方式 capture prototype。把 winner 折进真实 code，其余内容移到 throwaway branch，不要进入 main：
 
 - **Sub-shape A**：把 winner 折进 existing page；从 main 中移除 losing variants 和 switcher。
 - **Sub-shape B**：把 winning variant 提升为 real route；从 main 中移除 throwaway route 和 switcher。

@@ -12,3 +12,12 @@ The one playbook where the Laziness Protocol's "smallest change" and the verific
 6. Present alternatives, tradeoffs, and a recommendation. The output is the decision plus the throwaway artifact, not shippable code. Hand the chosen direction to **Feature** (or `architect` for the shape) for the real build.
 
 **Reply:** the variants explored, the evidence (screenshots for a visual decision, the observed output or timing for a behavioral one), tradeoffs, your recommendation, and the scratch path. Say plainly that the prototype is throwaway.
+
+### Two shapes, one question each
+
+A prototype answers exactly one question, and the question decides its shape:
+
+- **"Does this logic or state model feel right?"** → [prototype-logic.md](prototype-logic.md): one shareable HTML file with free-play buttons and guided walkthroughs that drive the state machine through the cases that are hard to reason about on paper.
+- **"What should this look like?"** → [prototype-ui.md](prototype-ui.md): several clearly different variants on one throwaway route of the existing app, switched by a `?variant=` search param and a floating bottom bar.
+
+When the question is ambiguous and the user is away, pick the shape that matches the surrounding code (backend module → logic, page or component → UI) and state the assumption at the top of the prototype. Common rules: throwaway from day one and named so; starts with one command or a double-click; in-memory state unless persistence is the question; no tests or polish; show the full relevant state after every action or variant switch; when done, fold the verified decision into real code, commit the prototype to a throwaway branch, and leave a pointer to it (and the verdict) in the task file or PR.

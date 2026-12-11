@@ -137,6 +137,49 @@ color: yellow
 - 发现规则过时、或者在限制自己，删掉它，并在汇报里说明删了什么。
 - 定期用 **automate-me** 从会话记录里把新的做法补进本技能的「我们的沉淀」和记忆。
 
+## 生态位表（唯一路由）
+
+工作是一张可以来回走的状态网，不是一条线：做着做着发现没想清楚，就回到「对齐」；审查不过，就回到「定形状」。每个生态位只有一个占位者。手动技能不能用 Skill 工具调用，**直接读它的文件**（`../<名>/SKILL.md`，或下表写的路径）；标「自动」的也可以用 Skill 工具调。
+
+| 当前状态 / 要做的 | 占位者 | 读哪里 |
+|---|---|---|
+| 目标或决定还模糊，要对齐 | grilling（自动） | `../grilling/SKILL.md`；结论属上层的写进 hoshin 的页，属用词和工程决定的交给 domain-modeling |
+| 上层判断：立场、前提、面、取舍 | hoshin（自动） | `~/.claude/skills/hoshin/SKILL.md` |
+| 用词、难以撤回的工程决定、架构约束 | domain-modeling（自动） | `../domain-modeling/SKILL.md`，唯一源是仓库的 `GLOSSARY.md`、`docs/adr/` |
+| 复述用户意图 | in-your-own-words | `../in-your-own-words/SKILL.md` |
+| 任务写得浅，要加深 | sharpen | `../sharpen/SKILL.md` |
+| 要行业用语、借邻近领域的解法 | reframe | `../reframe/SKILL.md` |
+| 看现状：结构图、这次改动碰哪些模块 | birdview | `~/.claude/skills/birdview/SKILL.md`（从代码和 ADR 生成，不另存规则） |
+| 代码怎么工作 / 为什么这样 | how / why | `../how/SKILL.md`、`../why/SKILL.md`；讲给人听用 `../teach/SKILL.md` |
+| 外部一手资料 | research（自动） | `../research/SKILL.md` |
+| 定形状（跨函数边界） | architect | `../architect/SKILL.md`；词汇参考 `../codebase-design/SKILL.md` |
+| 一个实验能定的分叉 | Prototype playbook | `playbooks/prototype.md` |
+| 几种做法、选错难回头 | arena | `../arena/SKILL.md` |
+| 有争议的设计或改动，要对抗审查 | interrogate | `../interrogate/SKILL.md` |
+| 改动看着小但没底 | blast-radius | `../blast-radius/SKILL.md` |
+| 拆成任务 / 按任务图实现 | to-tickets / implement-spec | `../to-tickets/SKILL.md`、`../implement-spec/SKILL.md` |
+| 并行铺开 | swarm | `../swarm/SKILL.md` |
+| 派活（任何代理） | hc-dispatch（自动） | `../hc-dispatch/SKILL.md` |
+| 修 bug | Bug fix playbook | `playbooks/bug-fix.md`（调查步骤 `playbooks/bug-fix-diagnosis.md`） |
+| 先写失败测试 | tdd | `../tdd/SKILL.md` |
+| 量出来的数 | benchmark-checklist | `../benchmark-checklist/SKILL.md` |
+| 验证 | 项目的 verify 技能（如 verify-engine、run-app） | 项目 `.claude/skills/`；没有就 `../create-verification-skill/SKILL.md` |
+| 正确性要证明（并发、不变量） | create-formal-verification-skill | `../create-formal-verification-skill/SKILL.md` |
+| PR 的常规审查 | mp-code-review（自动） | `../mp-code-review/SKILL.md` |
+| 提交前清注释 | no-comments | `../no-comments/SKILL.md` |
+| 写 PR | pr（自动） | `../pr/SKILL.md`，流程 `playbooks/opening-a-pr.md` |
+| 合并 / 盯 PR | Shipping / Babysit playbook | `playbooks/shipping.md`、`playbooks/babysit.md` |
+| 长程留痕 | show-me-your-work | `../show-me-your-work/SKILL.md` |
+| 停下交接 / 接手 | Pause safely / Session pickup playbook | `playbooks/pause-safely.md`、`playbooks/session-pickup.md` |
+| 用户回来，讲发生了什么 | ketchup | `../ketchup/SKILL.md` |
+| 重建近期上下文 | recall | `../recall/SKILL.md` |
+| 架构体检（定期） | birdview-review | `~/.claude/skills/birdview-review/SKILL.md` |
+| 反复犯的错、复盘一次会话 | correct | `../correct/SKILL.md` |
+| 沉淀做事方式 | automate-me | `../automate-me/SKILL.md` |
+| 写字 / 文档 / 白话重说 | unslop / technical-writing / bro | `../unslop/SKILL.md`、`../technical-writing/SKILL.md`、`../bro/SKILL.md` |
+
+**在 /goal 和其他无人值守循环里**：每次迭代开头重读这张表（上下文被压缩后，加载过的技能内容可能已经不在了），按当前状态选一行，读那一行的文件再动手；在 show-me-your-work 的日志里记一笔「这一步用了哪个生态位、为什么」。
+
 ## Playbooks
 
 把任务匹配到一个 playbook，打开 `playbooks/<标题>.md`（kebab case），先把步骤抄进待办。大的、跨模块的、无人值守的、或没有 playbook 合适的 → **figure-it-out**。

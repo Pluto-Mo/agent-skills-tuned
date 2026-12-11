@@ -11,7 +11,7 @@
 - "I want to feel out what the API should look like before writing it."
 - 任何想**按按钮并观察 state 变化**的情况。
 
-如果问题是 “what should this look like”，这是错误分支。使用 [UI.md](UI.md)。
+如果问题是 “what should this look like”，这是错误分支。使用 [prototype-ui.md](prototype-ui.md)。
 
 ## 流程
 
@@ -55,7 +55,7 @@
 
 ### 5. 捕获答案和 prototype
 
-Prototype 回答问题后，capture answer，再按 [SKILL](SKILL.md) 描述的方式 capture prototype。Logic-specific mapping：验证过的 reducer / machine / function set 搬进真实 module（decision 被吸收）；HTML shell 跟随 prototype 一起进入把它作为 primary source 保留的 throwaway branch，而且由于它是单一自包含文件，在那里仍然可以毫不费力地重新运行。
+Prototype 回答问题后，capture answer，再按 [Prototype playbook](prototype.md) 的方式 capture prototype。Logic-specific mapping：验证过的 reducer / machine / function set 搬进真实 module（decision 被吸收）；HTML shell 跟随 prototype 一起进入把它作为 primary source 保留的 throwaway branch，而且由于它是单一自包含文件，在那里仍然可以毫不费力地重新运行。
 
 ## 反模式
 

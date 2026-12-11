@@ -1,7 +1,3 @@
----
-name: diagnosing-bugs
-description: 面向棘手缺陷和性能回退的诊断循环。适用于用户说 “diagnose” / “debug this”，或报告某些东西 broken、throwing、failing、slow 时。
----
 
 # 诊断缺陷
 
@@ -35,7 +31,7 @@ description: 面向棘手缺陷和性能回退的诊断循环。适用于用户�
 7. **Property / fuzz loop.** 如果 bug 是 "sometimes wrong output"，运行 1000 个 random inputs 并寻找 failure mode。
 8. **Bisection harness.** 如果 bug 出现在两个已知状态之间（commit、dataset、version），自动化 "boot at state X, check, repeat"，这样可以 `git bisect run`。
 9. **Differential loop.** 用同一 input 跑 old-version vs new-version（或两个 configs），然后 diff outputs。
-10. **HITL bash script.** 最后手段。如果必须由人点击，就用 `scripts/hitl-loop.template.sh` 驱动 _人_，让 loop 仍保持结构化。捕获的输出反馈给你。
+10. **HITL bash script.** 最后手段。如果必须由人点击，就用 `../scripts/hitl-loop.template.sh` 驱动 _人_，让 loop 仍保持结构化。捕获的输出反馈给你。
 
 构建正确的 feedback loop，bug 就修好了 90%。
 
@@ -64,7 +60,7 @@ Phase 1 完成条件：loop **tight** 且 **red-capable**。你能指出 **一�
 - [ ] **Red-capable** - 它驱动真实 bug code path，并断言 **用户的 exact symptom**，因此能在该 bug 上变红、修复后变绿。不是 "runs without erroring"，而是必须能 _catch this specific bug_。
 - [ ] **Deterministic** - 每次运行 verdict 相同（flaky bugs：按上文固定到高复现率）。
 - [ ] **Fast** - 秒级，而不是分钟级。
-- [ ] **Agent-runnable** - 你可以无人值守运行；human in the loop 只能通过 `scripts/hitl-loop.template.sh`。
+- [ ] **Agent-runnable** - 你可以无人值守运行；human in the loop 只能通过 `../scripts/hitl-loop.template.sh`。
 
 如果你发现自己在 command 存在前就读代码构建理论，**停下；直接跳到 hypothesis 正是这个 skill 要防止的失败。** 没有 red-capable command，就没有 Phase 2。
 
