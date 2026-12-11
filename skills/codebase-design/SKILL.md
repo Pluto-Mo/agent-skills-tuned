@@ -112,4 +112,4 @@ description: 用于设计深模块的共享词汇。适用于用户想设计或�
 ## 进一步深化
 
 - **Deepening a cluster given its dependencies** - 见 [DEEPENING.md](DEEPENING.md)：Dependency 分类、Seam 纪律和「替换，而不是叠加」的测试策略。
-- **Exploring alternative interfaces** - 见 [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md)：启动并行 sub-agents，用几种截然不同的方式设计 interface，再按 depth、locality 和 seam placement 比较。
+- **Exploring alternative interfaces** - 见 [DESIGN-IT-TWICE.md](DESIGN-IT-TWICE.md)：按 hc-dispatch 起多家厂商的并行代理，用几种截然不同的方式设计 interface，再按 depth、locality 和 seam placement 比较。

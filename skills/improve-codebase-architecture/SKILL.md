@@ -24,7 +24,7 @@ disable-model-invocation: true
 
 先读取项目 domain glossary（`GLOSSARY.md`）以及你将触碰区域的 ADRs。
 
-然后 spawn 一个使用全新 context window 的 sub-agent 来遍历 codebase。不要套死板 heuristics；自然探索，并记录你感到 friction 的地方：
+然后按 **hc-dispatch** 起一个只读探索代理（Codex high，全新会话）来遍历 codebase，结果写成文件交回来。不要套死板 heuristics；自然探索，并记录你感到 friction 的地方：
 
 - 理解一个概念是否需要在许多小 modules 之间来回跳？
 - 哪些 modules 是 **shallow** 的，即 interface 几乎和 implementation 一样复杂？
@@ -57,7 +57,7 @@ Report 末尾包含**首选推荐区**：你会先处理哪个 candidate，以�
 
 完整 HTML scaffold、diagram patterns 和 styling guidance 见 [HTML-REPORT.md](HTML-REPORT.md)。
 
-现在不要提出 interfaces。写完文件后问用户："Which of these would you like to explore?"
+现在不要提出 interfaces。写完文件后：用户在场就问「想先深挖哪一个？」；用户不在就按首选推荐继续，并在汇报里说明选了哪个、为什么。报告正文用中文。
 
 ### 3. Grilling 循环
 
