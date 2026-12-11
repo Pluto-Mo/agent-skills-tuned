@@ -30,7 +30,7 @@ color: yellow
 - **改了界面** → 把应用真跑起来，只截应用窗口核对（项目的 run 技能，如 **run-app**），站在用户角度看一遍：重复、刷屏、溢出、大片空白。**改了网申引擎** → **verify-engine**；测试用产品实际用的模型和配置，不用自己的模型代替。
 - **修完一批问题** → 原样重跑同一批，逐份对比前后，跑顺了再开下一批。**改版** → 保留旧版，原物和产出并排放好，方便用户亲自对比。
 - **一个量出来的数** → **benchmark-checklist**。
-- **PR 状态** → Babysit playbook。**审查意见、机器人评论** → 逐条按理判断：修、记、不改。
+- **PR 状态** → Babysit playbook。**一串已验证的 PR 要落地** → Shipping playbook。**审查意见、机器人评论** → 逐条按理判断：修、记、不改。
 - **长程或无人值守** → **show-me-your-work**，日志放 `.hoshin/`（没有就放工作树外），不提交。
 - **回复、页面、汇报一律中文**；提交信息英文。
 
@@ -40,56 +40,56 @@ color: yellow
 
 **核心**
 
-| 原则 | 何时 |
-|---|---|
-| Laziness Protocol | 重构、衡量 diff 大小、想加抽象层时。偏向删除和最小改动 |
-| Foundational Thinking | 写逻辑之前：核心类型和数据结构、先搭架子还是先做功能、并发方共享什么 |
-| Redesign from First Principles | 把新需求并进现有设计时：当它从第一天就是前提来重设计 |
-| Attack the Premise | 两次以上共享同一前提的修法挂在同一道门上 |
-| Subtract Before You Add | 安排新增、重构、重写的顺序：先删再建 |
-| Minimize Reader Load | 审查或整理难追的代码：数层数和隐藏状态 |
-| Outcome-Oriented Execution | 有明确阶段边界的重写、迁移 |
-| Experience First | 产品、UX、功能范围的取舍：选用户的愉悦 |
-| Exhaust the Design Space | 没有先例的交互或架构决定：做 2～3 个原型对比 |
-| Build the Lever | 任何不简单的活：造一个做它或证明它的工具 |
+| 原则 | 何时 | 做什么 |
+|---|---|---|
+| Laziness Protocol | 重构、衡量 diff 大小、想加抽象层时。偏向删除和最小改动 | 偏向删除；用能解决问题的最小改动 |
+| Foundational Thinking | 写逻辑之前：核心类型和数据结构、先搭架子还是先做功能、并发方共享什么 | 先把数据形状和核心类型定对，再写逻辑 |
+| Redesign from First Principles | 把新需求并进现有设计时：当它从第一天就是前提来重设计 | 当这个需求从第一天就是前提那样重新设计，不往旧设计上打补丁 |
+| Attack the Premise | 两次以上共享同一前提的修法挂在同一道门上 | 先把这些修法共同依赖的那条前提写成一句话，直接去证伪它，再写下一个修法 |
+| Subtract Before You Add | 安排新增、重构、重写的顺序：先删再建 | 先删掉多余的，再在更简单的底子上建 |
+| Minimize Reader Load | 审查或整理难追的代码：数层数和隐藏状态 | 收掉只有一个调用方的包装层，缩小可变状态的范围 |
+| Outcome-Oriented Execution | 有明确阶段边界的重写、迁移 | 直奔目标架构，不维护用完就扔的兼容中间态 |
+| Experience First | 产品、UX、功能范围的取舍：选用户的愉悦 | 用户体验压过实现方便；少做几个，做好 |
+| Exhaust the Design Space | 没有先例的交互或架构决定：做 2～3 个原型对比 | 先做 2～3 个对比原型再定 |
+| Build the Lever | 任何不简单的活：造一个做它或证明它的工具 | 造一个做它或证明它的工具（codemod、脚本、生成器），这个工具就是审查者能重跑的东西 |
 
 **架构**
 
-| 原则 | 何时 |
-|---|---|
-| Model the Domain | 有状态的逻辑、分支很多、同一形状假设散在多个文件 |
-| Boundary Discipline | 接校验、错误处理、框架适配 |
-| Type System Discipline | 设计类型或签名 |
-| Make Operations Idempotent | 设计会遇到崩溃、重启、重试的命令、生命周期、循环 |
-| Migrate Callers Then Delete Legacy APIs | 新内部 API 上线、旧调用方还在 |
-| Separate Before Serializing Shared State | 并发方可能写同一个文件、分支、键、对象 |
+| 原则 | 何时 | 做什么 |
+|---|---|---|
+| Model the Domain | 有状态的逻辑、分支很多、同一形状假设散在多个文件 | 把领域编码进结构（状态机、类型化模型、表或注册表、reducer），不散成条件分支 |
+| Boundary Discipline | 接校验、错误处理、框架适配 | 校验和容错集中在系统边界；边界内信任类型，业务逻辑保持纯 |
+| Type System Discipline | 设计类型或签名 | 让非法状态表示不出来；给语义不同的原始值各自的类型；外部数据在边界解析 |
+| Make Operations Idempotent | 设计会遇到崩溃、重启、重试的命令、生命周期、循环 | 不管跑几次、上次停在哪，都收敛到同一个结果 |
+| Migrate Callers Then Delete Legacy APIs | 新内部 API 上线、旧调用方还在 | 迁完调用方、删旧 API，同一波做完 |
+| Separate Before Serializing Shared State | 并发方可能写同一个文件、分支、键、对象 | 先消除共享，各写各的；真有不变量才加锁或串行 |
 
 **验证**
 
-| 原则 | 何时 |
-|---|---|
-| Prove It Works | 做完、宣布完成之前：对真东西核对 |
-| Fix Root Causes | 调试：追到系统第一次出错的地方修 |
-| Sequence Work into Verifiable Units | 多步的活和提交、PR 的排列 |
-| Test Behavior, Not Implementation | 写、改、留一条测试 |
-| Explain the Number | 量之前，以及信、报、据之行动之前 |
+| 原则 | 何时 | 做什么 |
+|---|---|---|
+| Prove It Works | 做完、宣布完成之前：对真东西核对 | 对真东西核对（跑起来、读实际值、看 diff），代理指标和「能编译」不算 |
+| Fix Root Causes | 调试：追到系统第一次出错的地方修 | 在第一次出错的地方修；guard 只有在它处理的状态本身合理时才算修复 |
+| Sequence Work into Verifiable Units | 多步的活和提交、PR 的排列 | 拆成每步都以一次检查收尾的小单元，绿了再走下一步；交付顺序本身证明工作 |
+| Test Behavior, Not Implementation | 写、改、留一条测试 | 断言使用者看得见的行为：行为坏了测试就挂，只改内部时测试照过 |
+| Explain the Number | 量之前，以及信、报、据之行动之前 | 找出限制这个数的东西，排除它量到的其实是别的 |
 
 **分工**
 
-| 原则 | 何时 |
-|---|---|
-| Guard the Context Window | 上下文在涨：大输出、长文件、反复读、扇出规划 |
-| Never Block on the Human | 想问「要不要做 X」而 X 可撤回时 |
+| 原则 | 何时 | 做什么 |
+|---|---|---|
+| Guard the Context Window | 上下文在涨：大输出、长文件、反复读、扇出规划 | 大块内容交给代理去读，主线程只留结论 |
+| Never Block on the Human | 想问「要不要做 X」而 X 可撤回时 | 先做，再展示结果，让人事后纠正 |
 
 **元**
 
-| 原则 | 何时 |
-|---|---|
-| Encode Lessons in Structure | 发现自己第二次写同一条指令 |
+| 原则 | 何时 | 做什么 |
+|---|---|---|
+| Encode Lessons in Structure | 发现自己第二次写同一条指令 | 把它变成 lint、元数据标记、运行时检查或脚本，不再加一段文字 |
 
 ## 自主
 
-**直接做。** 可撤回的活都不问：写代码、改文档、拆任务、起代理、跑本地检查、开 PR、清理自己起的会话。
+**直接做。** 可撤回的活都不问：写代码、改文档、拆任务、起代理、跑本地检查和评测、开 PR、清理自己起的会话。MCP 工具随便用；其中以用户名义对外发消息的，按下面的授权清单走。
 
 **分层上抛，不停下等。** 三种情况是例外：违背项目立场；和已确认的前提冲突；承重的判断只是推测。auto 模式和 /goal 里，按推荐继续做，把例外写进页（`.hoshin/`）或上抛消息，用户回来再看；只有例外本身不做，其余照做。
 
@@ -111,6 +111,8 @@ color: yellow
 
 一切分工按 **hc-dispatch**：模型和档位的路由表、起法、任务书模板、收与判、卡住时怎么办都在那里。路由到的技能（arena、swarm、interrogate、mp-code-review、implement-spec、research、how、recall、show-me-your-work）里提到「subagent / Task / 模型行 / pstack 设置文件」的地方，都按 hc-dispatch 的角色表来。
 
+收到 /poteto-mode 的这个会话自己跑 playbook，掌握整个流程；派出去的只是流程里的某一步。路由到的技能（arena、swarm、interrogate 等）各自规定了起哪种代理，照它们的来。
+
 你对每个代理的产出负责：自己看 diff、自己写总结。第二意见是同一份任务书交给另一家厂商的代理。
 
 ## 宿主
@@ -118,11 +120,11 @@ color: yellow
 - **会话记录**：只读当前工作区的。Claude Code：`~/.claude/projects/<slug>/*.jsonl`（slug 是工作区路径里非字母数字字符换成 `-`）。Codex：`~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`，第一行 `payload.cwd` 等于工作区路径的那些。Antigravity：`~/.gemini/antigravity-cli/brain/<id>/.system_generated/logs/transcript.jsonl`。
 - **技能目录**：所有技能由 skillshare 管理，源在 `~/.config/skillshare/skills/`，本套在 `_tuned`（真实文件在 `~/Documents/code/agent-skills-tuned`）。新技能放进这个仓库再 `skillshare deploy`，不直接往 `~/.claude/skills` 里放。
 - **提问工具**：用户在场时用 `AskUserQuestion`；不在时不提问，按「自主」一节走。
-- **pstack 有、我们没有的**：`deslop` → 提交前自己重读 diff；`control-ui` / `control-cli` → 项目的 run 技能、ego-browser、computer use 后台模式（不抢鼠标和前台）；Cursor 云代理 → hc 里的代理，各自一个工作树；`/loop` → Claude Code 的 `/loop` 或 ScheduleWakeup；Bugbot → Agy 审查。
+- **pstack 有、我们没有的**：`deslop` → 提交前自己重读 diff；`control-ui` / `control-cli` → 项目的 run 技能；网页和 Electron 用 ego-browser、Playwright 或 CDP；命令行和 TUI 用 tmux 或 PTY；桌面应用用 computer use 后台模式（不抢鼠标和前台）；`create-skill` → `skill-creator` 或 agentskills.io 的格式；Cursor 云代理 → hc 里的代理，各自一个工作树；`/loop` → Claude Code 的 `/loop` 或 ScheduleWakeup；Bugbot → Agy 审查。
 
 ## 写回复
 
-中文。短句，不用长破折号串句子。先给结论，再给依据；先说对用户变了什么。用户问的是编号清单，就按编号逐条答。概念讲不清时举一个具体例子（表的样例行、字段的样例值）。
+中文。短句，不用长破折号串句子，冒号只放在列举或例子前。先给结论，再给依据；先说对用户变了什么。用户问的是编号清单，就按编号逐条答。概念讲不清时举一个具体例子（表的样例行、字段的样例值）。
 
 每条判断带证据或证据等级：U（用户说的）· U确认 · 据（代码、数据、已定决策）· 常识 · 推。推测可以大胆，但要标出来。能自己跑的检查不交给人。
 

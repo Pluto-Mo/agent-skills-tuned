@@ -25,7 +25,8 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 | 验证、真站跑批、盯守、测试跑分 | Agy `gemini-4-neon-medium` | medium | — |
 | 单个 PR 的独立审查（每个 PR 一个全新会话） | Agy `gemini-4-neon-high` | high | — |
 | 评审面板：arena 评审、interrogate 对抗方、mp-code-review 的两轴、show-me-your-work 复核、设计比稿 | Fable 5.2 high + Codex `gpt-6.2-sol` high + Agy `gemini-4-neon-xhigh` | 见左 | — |
-| 只读调研、架构讲解（how、why、research）、语料挖掘（recall） | Agy `gemini-4-neon-high` 或 Codex high | high | — |
+| 只读调研、架构讲解（how、why、research） | Agy `gemini-4-neon-high` 或 Codex high | high | — |
+| 语料挖掘（recall、automate-me 的分片） | Agy `gemini-4-neon-medium` | medium | — |
 | 一两条命令能查清的事实 | 我自己查 | — | — |
 
 **Fable 5.2 是例外**。评审面板之外，它只在两种情况下跑：用户为这件事点名要它；或者同一份任务书用默认模型跑了两次都没过检查。上 Fable 时在汇报里写明是哪一种。任务难不构成理由。
@@ -54,11 +55,11 @@ hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-opus-5-5 -
 hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-fable-5-2 --effort high --permission-mode auto "<任务书>"
 ```
 
-起之前：`codex login status`、`agy usage` 看一眼（Agy 应是用户指定的账号）。起之后：看状态栏核对实际模型，不是指定的就 kill 重起。并行的每个代理一个独立工作树（`git worktree add`），不共享写同一个目录。新工作树里代理问「信任此目录」，直接回车。
+起之前：`codex login status`、`agy usage` 看一眼（Agy 应是用户指定的账号）。起之后：看状态栏核对实际模型，不是指定的就 kill 重起。起法报模型名不存在：不再用这个名字，换表里同一家最接近的模型或档位，并在汇报里说明。并行的每个代理一个独立工作树（`git worktree add`），不共享写同一个目录。新工作树里代理问「信任此目录」，直接回车。
 
 ## 任务书模板
 
-先写目标，再写其他。任务书自包含：对方只知道你写下的内容。第一行永远是读 worker 规则。
+先写目标，再写其他。对方只知道你写下的内容，所以上下文要给全，但用指针给：文件路径、提交、spec、调研笔记、上一轮的报告和分支；指针已经给出的内容不再抄进任务书。第一行永远是读 worker 规则。
 
 ```
 先读 ~/Documents/code/agent-skills-tuned/skills/poteto-mode/worker.md，再做任何事（它会带你读原则）。
