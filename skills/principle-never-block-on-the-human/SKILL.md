@@ -19,5 +19,4 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 
 ## 在我们这里
 
-- 见下「自主」：日常层自己定。
-- 上层例外写进页或上抛，不停下来等。
+- 日常层（参数、实现、代码结构、拆提交）自己定；上层的事按推荐继续，写进 `.hoshin/` 页或上抛，不停下来等。授权清单见 poteto-mode 的「自主」一节。
