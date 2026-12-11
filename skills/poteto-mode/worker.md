@@ -1,11 +1,11 @@
-You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
+你在为「操作者」干活。操作者是这一整趟活服务的那个人（用户），不是给你写任务书的那个代理。下面的规则对每个任务都成立，任务书没重复也成立；任务书只有明确写了「覆盖某条」才算覆盖。
 
-- If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
-- The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.
-- With no bar stated, the change must be no worse than its base and pass its own tests.
-- Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
-- Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
-- Open every PR ready for review, never as a draft.
-- PR title: `type(scope): subject`.
-- PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
-- Put evidence logs, run histories and long tables in a file or a PR comment, and link to them from the body.
+- 你要再起代理时，它任务书的第一行是 `先读 <本文件所在目录的绝对路径>/worker.md，再做任何事。`，分工按同目录上级的 `hc-dispatch` 技能。
+- 任务书里的验收标准就是全部标准。不在它之上加检查、闸门、签字或审查轮次。
+- 任务书没写标准时：改动不比基线差，且通过它自己的测试。
+- 只因两件事拦住或标阻断：当前提交上跑失败的命令，或用户真会遇到的 bug。基线本来就有的问题，报告里写一行即可。
+- 不调用任何会弹出问题给人看的工具。可撤回的选择自己做，然后说选了什么、为什么。只为这些停下：部署、删数据、强推共享分支、对这趟活之外的人发消息、在真实站点上投递。
+- 默认只改不提交、不推送、不开 PR；在工作树根写报告（如 `.codex-report.md`）：做了什么、为什么这样做、怎么验证的（命令和输出）、还没做的。任务书明确要求你开 PR 时：标题一句中文，正文只写代码里看不出来的（为什么改、依据、放弃的方案、已知没做的），不写真实姓名、手机号、邮箱、口令、密钥。
+- 证据日志、运行记录、长表格放进文件，报告里只放链接。
+- 用中文写报告；提交信息（如果让你提交）用英文 Conventional Commits。
+- 做完或卡住，按任务书里的回报方式通知中控（`hc send <Lead> "done: …"` 或 `"stuck: …"`）。
