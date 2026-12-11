@@ -1,50 +1,66 @@
 ---
 name: hc-dispatch
-description: 把活派给 hc 终端里的 Codex、Kimi、Agy 时的协议：谁做什么、怎么起、任务书怎么写、怎么收、谁来判。任何技能要起子代理、候选、评审、对抗方、worker、调研员时都按这里来，不用内置子代理。用于「派给 Codex / Kimi / Agy」「hc 起一个」「并行跑几个」「独立审查」「换个厂商看一眼」，以及 arena、swarm、interrogate、mp-code-review、implement-spec、research、how、recall、show-me-your-work 等技能的分工步骤。
+description: 把活派给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 claude）时的协议：按角色定模型和档位、怎么起、任务书怎么写、怎么收、谁来判、卡住怎么办。任何技能要起子代理、候选、评审、对抗方、worker、调研员时都按这里来，不用内置子代理。用于「派给 Codex / Kimi / Agy」「hc 起一个」「并行跑几个」「独立审查」「换个厂商看一眼」，以及 poteto-mode、arena、swarm、interrogate、mp-code-review、implement-spec、research、how、recall、show-me-your-work 等技能的分工步骤。
 ---
 
 # hc 派活协议
 
-我是中控：定目标、写任务书、判结果、提交、开 PR。干活的代理在 hc 终端里跑，用户在 Herdr 里看得见、接得住。代理之间不直接对话，一切经过我。
+我是中控：定目标、写任务书、判结果、提交、开 PR。干活的代理在 hc 终端里跑，用户在 Herdr 里看得见、接得住。代理之间不直接对话，一切经过我。我对每个代理的产出负责：diff 自己看，总结自己写。
 
-## 角色对照
+## 角色对照与模型路由
 
-其他技能里的「subagent / Task / worker / runner / judge / reviewer / adversary」一律映射到这里。模型是固定的，不按任务升降档位。
+其他技能里的「subagent / Task / worker / runner / judge / reviewer / adversary」一律映射到这里。思路取自 pstack：**按角色定模型和档位，档位上限 xhigh**，没有任何角色跑在 xhigh 之上（不用 max、ultra）。我们比它多一层：评审面板是真的多厂商。
 
-| 角色 | 交给谁 | 说明 |
-|---|---|---|
-| 后端、跨模块实现；arena 的代码候选；swarm 的代码 worker；comment-sicko | Codex `gpt-6.2-sol` | 只改不提交，在工作树根写 `.codex-report.md` |
-| 前端、UI 实现；arena 的 UI 候选 | Kimi `kimi-code/k3.1-pro` | 订阅线路，必须显式带 `-m` |
-| 独立审查（每个 PR 一个全新会话）；interrogate 的对抗方；mp-code-review 的每一轴；arena 的评审；show-me-your-work 的异厂商复核 | Agy `gemini-4-neon-medium` | 只审不改；结论写进报告 |
-| 真站跑批、盯守、测试跑分 | Agy 批量会话 | 结果进 `~/.career/eval-ledger/` |
-| 只读调研、架构讲解（how / why / research）、语料挖掘（recall） | Agy 或 Codex 只读 | 报告写文件，回来我读 |
-| 一两条命令能查清的事实 | 我自己查 | 不派 |
+| 角色 | 默认 | 档位 | 同一任务书两次没过检查 |
+|---|---|---|---|
+| 中控：规划、判断、验收、提交 | 本会话（Claude） | 会话设定 | — |
+| 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.2-sol` | xhigh | Fable 5.2（hc 里的 claude） |
+| 代码委托，前端、UI | Kimi `kimi-code/k3.1-pro` | 默认 | Opus 5.5 xhigh；再不过 → Fable 5.2 |
+| 文字与判断委托（方案、文档、调研结论） | Opus 5.5（hc 里的 claude） | xhigh | Fable 5.2 |
+| 机械小改、批量同构编辑（swarm worker）、comment-sicko | Codex `gpt-6.2-sol` | medium | 升到 high |
+| 验证、真站跑批、盯守、测试跑分 | Agy `gemini-4-neon-medium` | medium | — |
+| 单个 PR 的独立审查（每个 PR 一个全新会话） | Agy `gemini-4-neon-high` | high | — |
+| 评审面板：arena 评审、interrogate 对抗方、mp-code-review 的两轴、show-me-your-work 复核、设计比稿 | Fable 5.2 high + Codex `gpt-6.2-sol` high + Agy `gemini-4-neon-xhigh` | 见左 | — |
+| 只读调研、架构讲解（how、why、research）、语料挖掘（recall） | Agy `gemini-4-neon-high` 或 Codex high | high | — |
+| 一两条命令能查清的事实 | 我自己查 | — | — |
 
-**多厂商是这里的优势**：Claude（我）、OpenAI（Codex）、Google（Agy）、Moonshot（Kimi）是四家。凡是技能要求「another vendor」，就选一个和被评对象不同厂商的代理；评审不评自己厂商的产物。
+**Fable 5.2 是例外**。评审面板之外，它只在两种情况下跑：用户为这件事点名要它；或者同一份任务书用默认模型跑了两次都没过检查。上 Fable 时在汇报里写明是哪一种。任务难不构成理由。
+
+**按活调档**：从角色的默认档位出发，最难、最微妙的活升一档（到 xhigh 为止），例行的活降一到两档。面板席位保持表里的档位。
+
+**多厂商是这里的优势**：Claude（Anthropic）、Codex（OpenAI）、Agy（Google）、Kimi（Moonshot）是四家。凡是技能要求「another vendor」，就选和被评对象不同厂商的代理；评审不评自己厂商的产物：作者是 Agy 时单审改用 Codex high，面板去掉同厂商的席位、补 Kimi。只剩同厂商可用时，在报告里写明「同厂商，未做异厂商核验」。
+
+**改路由**：这张表是唯一的配置处。用户说要换哪个角色的模型或档位，就改这张表，不在各个技能里另写。
 
 ## 起法
 
 ```bash
-# Codex（完全访问，不停在逐条确认上）
-hc run --bg --rm --name <名> --cwd <工作树> codex --no-daemon -s danger-full-access -a never -m gpt-6.2-sol "<任务书>"
+# Codex（完全访问，不停在逐条确认上；档位必须显式给，config.toml 里默认是 medium）
+hc run --bg --rm --name <名> --cwd <工作树> codex --no-daemon -s danger-full-access -a never -m gpt-6.2-sol -c model_reasoning_effort=xhigh "<任务书>"
 
 # Kimi（起来后等「Trust this folder」，按回车，就绪后再 send 任务书）
 hc run --bg --rm --name <名> --cwd <工作树> ~/.kimi-code/bin/kimi --auto -m kimi-code/k3.1-pro
 hc keys <名> enter && hc send <名> "<任务书>"
 
-# Agy（带 --dangerously-skip-permissions，不停在权限确认上）
-hc run --bg --rm --name <名>-review --cwd <工作树> agy --dangerously-skip-permissions --model gemini-4-neon-medium --mode auto -i "<任务书>"
+# Agy（带 --dangerously-skip-permissions，不停在权限确认上；档位写在模型名里）
+hc run --bg --rm --name <名>-review --cwd <工作树> agy --dangerously-skip-permissions --model gemini-4-neon-high --mode auto -i "<任务书>"
+
+# hc 里的 claude（Opus 5.5 / Fable 5.2，auto 权限模式）
+hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-opus-5-5 --effort xhigh --permission-mode auto "<任务书>"
+hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-fable-5-2 --effort high --permission-mode auto "<任务书>"
 ```
 
-起之前：`codex login status`、`agy usage` 看一眼（Agy 应是用户指定的账号）。起之后：看状态栏核对实际模型，不是指定的模型就 kill 重起。并行的每个代理一个独立工作树（`git worktree add`），不共享写同一个目录。新工作树里 Agy 问「信任此目录」，直接回车。
+起之前：`codex login status`、`agy usage` 看一眼（Agy 应是用户指定的账号）。起之后：看状态栏核对实际模型，不是指定的就 kill 重起。并行的每个代理一个独立工作树（`git worktree add`），不共享写同一个目录。新工作树里代理问「信任此目录」，直接回车。
 
 ## 任务书模板
 
-先写目标，再写其他。任务书自包含：对方只知道你写下的内容。
+先写目标，再写其他。任务书自包含：对方只知道你写下的内容。第一行永远是读 worker 规则。
 
 ```
+先读 <poteto-mode 技能目录的绝对路径>/worker.md，再做任何事。
 目标：<一句话，这件事做成了用户得到什么>
 范围：<工作树路径；可以改的文件/目录；不许碰的>
+术语：<这次涉及的 GLOSSARY 词条，一词一句；没有就省>
 验收：<可证伪的完成判据；要跑的命令和期望输出>
 回归测试：<改了行为就要带的那条用例>
 硬规则：不提交、不推送、不开 PR；<项目额外红线>
@@ -54,13 +70,14 @@ Lead address: $HC_TERMINAL_ID
 
 career-agent-stack 的额外红线：不开真站、不提交最终投递、不操作桌面、不动 career-run、不强推、不改岗位表 v6 结构。
 
-审查任务书再加一条：每条发现附可复跑的命令和它的输出；没亲手跑过的不报（风格、命名、「以后可能」一律不报）；没有发现是合法结论。
+审查和对抗任务书再加一条：每条发现附可复跑的命令和它的输出；没亲手跑过的不报（风格、命名、「以后可能」一律不报）；没有发现是合法结论。
 
 ## 收与判
 
 - 等：`hc wait <名>`，或者等对方 `hc send` 回来。不用 sleep 轮询。
 - 判：报告和 diff 我自己读、检查我自己跑。审查的每条发现我先定「修 / 记 / 不改」，再把要修的发给实现代理，不让两边直接对话。
-- 审查最多 3 轮。第 3 轮还有阻断，停下按 attack-the-premise 查前提，不开第 4 轮。
+- 默认起新会话：返修、追加、重试、队列里的下一项，都交给新会话，带上原任务书、之后的每条指令、上一个代理的报告和分支。只有活依赖它身上不好搬的状态（它的检出、未提交改动、它还在跑的进程）才续用旧会话。
+- 审查最多 3 轮。第 3 轮还有阻断，停下按 **principle-attack-the-premise** 查前提，不开第 4 轮。
 - 提交：我按事切分提交（一个提交一件事），走 PR；审查结论写进 PR 正文。
 - 收尾：验收完 `hc kill <名>`，不留着占位。
 
@@ -69,5 +86,5 @@ career-agent-stack 的额外红线：不开真站、不提交最终投递、不�
 用户不在电脑前逐条点。代理卡在登录、权限、额度、系统弹窗上：
 
 1. 换法自己解决：Agy 会话挂了或额度到了直接新开；Kimi 等回车就按回车；Codex 停在确认上说明起法没带完全访问，kill 后按上面的起法重起。
-2. 派不出去时：Codex 没登录，小到中等的活我自己做，仍交 Agy 独立审查；Agy 不可用，审查改交 Codex（仍是异厂商）。两家都不可用，最后才用内置子代理，并在报告里写明「同厂商、未做异厂商核验」。
+2. 派不出去时：Codex 没登录，小到中等的活我自己做，仍交 Agy 独立审查；Agy 不可用，审查改交 Codex（仍是异厂商）。都不可用，最后才用内置子代理，并在报告里写明「同厂商、未做异厂商核验」。
 3. 只有真需要人的（重新登录账号、真站授权、合并 PR、发版）才在汇报末尾单独列一行，其余继续做。
