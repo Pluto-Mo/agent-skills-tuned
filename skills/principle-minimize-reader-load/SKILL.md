@@ -13,3 +13,7 @@ Reader load is the work a reader must do to understand code. It has two independ
 - Name an invariant once at the boundary, not in every consumer.
 
 The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
+
+## 在我们这里
+
+- 独立的事封装成一个单元、一个入口，放在所属那一层。

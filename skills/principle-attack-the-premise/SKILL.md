@@ -13,3 +13,8 @@ When two or more fixes that share one premise have failed the same gate, suspect
 - If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
 
 Do not start the next fix before the premise is written down and tested.
+
+## 在我们这里
+
+- 同一问题连修三轮不好就停。
+- 先上真站跑探针确认现场，每一下核对实际命中。

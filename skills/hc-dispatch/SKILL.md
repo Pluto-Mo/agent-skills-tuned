@@ -57,7 +57,8 @@ hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-fable-5-2 
 先写目标，再写其他。任务书自包含：对方只知道你写下的内容。第一行永远是读 worker 规则。
 
 ```
-先读 <poteto-mode 技能目录的绝对路径>/worker.md，再做任何事。
+先读 ~/Documents/code/agent-skills-tuned/skills/poteto-mode/worker.md，再做任何事（它会带你读原则）。
+相关原则：<这次最相关的 2～4 条 principle-*，按 poteto-mode 的原则表挑>
 目标：<一句话，这件事做成了用户得到什么>
 范围：<工作树路径；可以改的文件/目录；不许碰的>
 术语：<这次涉及的 GLOSSARY 词条，一词一句；没有就省>

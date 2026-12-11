@@ -12,3 +12,8 @@ disable-model-invocation: true
 - **Keep the run count, the spread, and the limiter with the number.**
 
 For a performance number, run the [benchmark-checklist](../benchmark-checklist/SKILL.md) skill. For an eval result, ask whether every run did the task, whether the gap holds across trials and models, and whether the scenario matters.
+
+## 在我们这里
+
+- 提速先补逐格计时。
+- 评估结果累计进台账，逐份对比前后。

@@ -12,3 +12,7 @@ When the work isn't trivial, build the tool that does it (a codemod, script, gen
 - A deterministic tool beats fan-out. When you do fan out, write the recipe, the verification contract, and the fences as one skill the delegates read and cannot edit.
 - Applying this produces a file. No script, codemod, generator, or delegate skill in the diff means you didn't apply it. Commit it when the work outlives the session.
 - Build the smallest script that does or proves the job, never a framework.
+
+## 在我们这里
+
+- 同样的事做到第 3 次就固化成脚本或技能。

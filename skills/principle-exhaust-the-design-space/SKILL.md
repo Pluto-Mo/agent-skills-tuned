@@ -7,3 +7,7 @@ disable-model-invocation: true
 # Exhaust the Design Space
 
 It also applies to product design decisions where user experience depends on feel, not logic.
+
+## 在我们这里
+
+- 先列 3～4 种底层逻辑不同的做法，各写失败点和最小实验，再推荐一种。

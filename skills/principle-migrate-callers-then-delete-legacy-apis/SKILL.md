@@ -12,3 +12,7 @@ disable-model-invocation: true
 - No external users depend on backward compatibility
 - The project can absorb coordinated breaking changes
 - The new API is part of a simplification or refactor initiative
+
+## 在我们这里
+
+- 旧实现直接替换，不为新旧并存搭桥。

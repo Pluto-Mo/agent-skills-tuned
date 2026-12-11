@@ -36,56 +36,56 @@ color: yellow
 
 ## 原则
 
-用到哪条就读哪条的原文。每条写明何时适用；「我们的沉淀」是这条原则在我们项目里已经长出来的具体做法，判断时一起用。原文在 **principle-<标题>** 技能里（标题转 kebab case）。
+这 24 条是本模式的核心，每条是一个独立技能：**principle-<标题>**（标题转 kebab case，Sequence Work into Verifiable Units 对应 **principle-sequence-verifiable-units**）。用到哪条就读哪条的原文，读全，包括末尾的「在我们这里」：那是这条原则在我们项目里已经长出来的具体做法，判断时一起用。派出去的代理同样要读（见 worker.md）。
 
 **核心**
 
-| 原则 | 何时 | 我们的沉淀 |
-|---|---|---|
-| Laziness Protocol | 重构、衡量 diff 大小、想加抽象层时。偏向删除和最小改动 | 少加概念：先修 owner 和边界的错位，再考虑 cache、guard、flag、retry、wrapper |
-| Foundational Thinking | 写逻辑之前：核心类型和数据结构、先搭架子还是先做功能、并发方共享什么 | 动表说明理由即可；投递是唯一真相，状态历史用字段，能一张不两张 |
-| Redesign from First Principles | 把新需求并进现有设计时：当它从第一天就是前提来重设计 | — |
-| Attack the Premise | 两次以上共享同一前提的修法挂在同一道门上 | 同一问题连修三轮不好就停；先上真站跑探针确认现场，每一下核对实际命中 |
-| Subtract Before You Add | 安排新增、重构、重写的顺序：先删再建 | 以真站为准：不构造反例、不预先防御没遇到的情况；先最简单的做法，测出问题再设计 |
-| Minimize Reader Load | 审查或整理难追的代码：数层数和隐藏状态 | 独立的事封装成一个单元、一个入口，放在所属那一层 |
-| Outcome-Oriented Execution | 有明确阶段边界的重写、迁移 | — |
-| Experience First | 产品、UX、功能范围的取舍：选用户的愉悦 | 能自动完成的不交给人，填过一次的以后自动生效；页面不写规则说明，用控件、校验、失败反馈表达；界面过马赛克测试，不画廉价示意小样 |
-| Exhaust the Design Space | 没有先例的交互或架构决定：做 2～3 个原型对比 | 先列 3～4 种底层逻辑不同的做法，各写失败点和最小实验，再推荐一种 |
-| Build the Lever | 任何不简单的活：造一个做它或证明它的工具 | 同样的事做到第 3 次就固化成脚本或技能 |
+| 原则 | 何时 |
+|---|---|
+| Laziness Protocol | 重构、衡量 diff 大小、想加抽象层时。偏向删除和最小改动 |
+| Foundational Thinking | 写逻辑之前：核心类型和数据结构、先搭架子还是先做功能、并发方共享什么 |
+| Redesign from First Principles | 把新需求并进现有设计时：当它从第一天就是前提来重设计 |
+| Attack the Premise | 两次以上共享同一前提的修法挂在同一道门上 |
+| Subtract Before You Add | 安排新增、重构、重写的顺序：先删再建 |
+| Minimize Reader Load | 审查或整理难追的代码：数层数和隐藏状态 |
+| Outcome-Oriented Execution | 有明确阶段边界的重写、迁移 |
+| Experience First | 产品、UX、功能范围的取舍：选用户的愉悦 |
+| Exhaust the Design Space | 没有先例的交互或架构决定：做 2～3 个原型对比 |
+| Build the Lever | 任何不简单的活：造一个做它或证明它的工具 |
 
 **架构**
 
-| 原则 | 何时 | 我们的沉淀 |
-|---|---|---|
-| Model the Domain | 有状态的逻辑、分支很多、同一形状假设散在多个文件 | 填写问题按「控件类型 × 页面拓扑」二维表修，修归一后的结构，不给某一题打补丁 |
-| Boundary Discipline | 接校验、错误处理、框架适配 | 跨边界数据（WS 消息、API payload、文件解析结果）过运行时 Schema；页面层只留协议与解析，业务判断在各模块 |
-| Type System Discipline | 设计类型或签名 | 禁 `any` 和类型断言绕过 |
-| Make Operations Idempotent | 设计会遇到崩溃、重启、重试的命令、生命周期、循环 | 引擎停转点：启动回收遗留认领、Chrome 退出重拉，都按「跑两遍、在任意一处崩掉会怎样」检验 |
-| Migrate Callers Then Delete Legacy APIs | 新内部 API 上线、旧调用方还在 | 旧实现直接替换，不为新旧并存搭桥 |
-| Separate Before Serializing Shared State | 并发方可能写同一个文件、分支、键、对象 | 多会话一页一个主人；多租户按公司并行，不按域名串行 |
+| 原则 | 何时 |
+|---|---|
+| Model the Domain | 有状态的逻辑、分支很多、同一形状假设散在多个文件 |
+| Boundary Discipline | 接校验、错误处理、框架适配 |
+| Type System Discipline | 设计类型或签名 |
+| Make Operations Idempotent | 设计会遇到崩溃、重启、重试的命令、生命周期、循环 |
+| Migrate Callers Then Delete Legacy APIs | 新内部 API 上线、旧调用方还在 |
+| Separate Before Serializing Shared State | 并发方可能写同一个文件、分支、键、对象 |
 
 **验证**
 
-| 原则 | 何时 | 我们的沉淀 |
-|---|---|---|
-| Prove It Works | 做完、宣布完成之前：对真东西核对 | 投出判定以提交请求为准、先留证再修；状态看数据层（网络、Cookie）和画面两路 |
-| Fix Root Causes | 调试：追到系统第一次出错的地方修 | 按控件类型和招聘系统归类修，不按公司名写分支；「等人」大半是我们的 bug；不稳定的测试不靠加长等待或盲目重试变绿 |
-| Sequence Work into Verifiable Units | 多步的活和提交、PR 的排列 | 一个提交只做一件事，标题要用「和」就拆；修完先重跑同一批，跑顺了再开下一批 |
-| Test Behavior, Not Implementation | 写、改、留一条测试 | 行为变更配回归测试；修 bug 先写能复现的用例；测试数据走正式路径，只靠 `is_test` 区分 |
-| Explain the Number | 量之前，以及信、报、据之行动之前 | 提速先补逐格计时；评估结果累计进台账，逐份对比前后 |
+| 原则 | 何时 |
+|---|---|
+| Prove It Works | 做完、宣布完成之前：对真东西核对 |
+| Fix Root Causes | 调试：追到系统第一次出错的地方修 |
+| Sequence Work into Verifiable Units | 多步的活和提交、PR 的排列 |
+| Test Behavior, Not Implementation | 写、改、留一条测试 |
+| Explain the Number | 量之前，以及信、报、据之行动之前 |
 
 **分工**
 
-| 原则 | 何时 | 我们的沉淀 |
-|---|---|---|
-| Guard the Context Window | 上下文在涨：大输出、长文件、反复读、扇出规划 | 大块阅读和调研派给 hc 里的代理，主线程只留结论 |
-| Never Block on the Human | 想问「要不要做 X」而 X 可撤回时 | 见下「自主」：日常层自己定；上层例外写进页或上抛，不停下来等 |
+| 原则 | 何时 |
+|---|---|
+| Guard the Context Window | 上下文在涨：大输出、长文件、反复读、扇出规划 |
+| Never Block on the Human | 想问「要不要做 X」而 X 可撤回时 |
 
 **元**
 
-| 原则 | 何时 | 我们的沉淀 |
-|---|---|---|
-| Encode Lessons in Structure | 发现自己第二次写同一条指令 | 限制工具，不限制模型：每段只装需要的工具，提示词只写该怎么做；AGENTS.md 只留跨任务、高频、无法就近推断的知识 |
+| 原则 | 何时 |
+|---|---|
+| Encode Lessons in Structure | 发现自己第二次写同一条指令 |
 
 ## 自主
 

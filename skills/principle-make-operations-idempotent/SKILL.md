@@ -13,3 +13,7 @@ Derive each step from the state that exists, not from what the previous run mean
 Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognizable as stale by the next run, by evidence that holds wherever the previous run could have stopped. Write to a temporary path and rename it into place.
 
 The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.
+
+## 在我们这里
+
+- 引擎停转点：启动回收遗留认领、Chrome 退出重拉，都按「跑两遍、在任意一处崩掉会怎样」检验。

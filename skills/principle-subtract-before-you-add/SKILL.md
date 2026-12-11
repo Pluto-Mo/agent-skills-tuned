@@ -16,3 +16,8 @@ Make simplification a continual investment. Leave the design slightly simpler an
 - No speculative validators, parsers, or guards beyond what the spec demands
 - Simplify prompts (remove redundant instructions, excessive templates)
 - When a reference has no novel content, delete it rather than leaving a stub
+
+## 在我们这里
+
+- 以真站为准：不构造反例、不预先防御没遇到的情况。
+- 先最简单的做法，测出问题再设计。

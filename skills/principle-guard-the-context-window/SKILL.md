@@ -10,3 +10,7 @@ disable-model-invocation: true
 
 **Pattern:**
 - **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
+
+## 在我们这里
+
+- 大块阅读和调研派给 hc 里的代理，主线程只留结论。

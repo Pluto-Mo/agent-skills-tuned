@@ -17,3 +17,9 @@ When implementation convenience conflicts with user delight, choose delight.
 The user is whoever consumes the work. For a UI that is the end user. For a library or an internal API it is the colleague who imports it. The engineer who maintains the code next is a user too. Weigh their experience the same way, and explain impact from their perspective.
 
 Foundations should serve the experience. Foundational thinking governs the *sequence* of work. This principle governs the *target*.
+
+## 在我们这里
+
+- 能自动完成的不交给人，填过一次的以后自动生效。
+- 页面不写规则说明，用控件、校验、失败反馈表达。
+- 界面过马赛克测试，不画廉价示意小样。
