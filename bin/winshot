@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+bin_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+swift_source="$bin_dir/winshot.swift"
+build_dir="$bin_dir/.build"
+executable="$build_dir/winshot"
+
+if [ ! -x "$executable" ] || [ "$swift_source" -nt "$executable" ]; then
+    mkdir -p "$build_dir"
+    staging=$(mktemp -d "$build_dir/compile.XXXXXX")
+    trap '
+        if [ -e "$staging/winshot" ]; then
+            unlink "$staging/winshot"
+        fi
+        rmdir "$staging"
+    ' EXIT
+    /usr/bin/swiftc "$swift_source" -o "$staging/winshot"
+    mv -f -- "$staging/winshot" "$executable"
+    rmdir "$staging"
+    trap - EXIT
+fi
+exec "$executable" "$@"
