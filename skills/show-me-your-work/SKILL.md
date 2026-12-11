@@ -43,7 +43,7 @@ A run is one agent conversation, including its later turns and any summary of it
 
 ## Where it lives
 
-By default the log is a working artifact, not committed. Keep it at `decisions.tsv` in the work dir, or `.audit/<task-slug>.tsv` when several efforts run at once, and leave it out of git.
+By default the log is a working artifact, not committed. When the project has `.hoshin/`, keep it at `.hoshin/trails/<task-slug>.tsv` (local only, already excluded from git); otherwise at `decisions.tsv` in the work dir, left out of git. Write the decision, why and result columns in Chinese.
 
 Commit it only when the work is ambitious enough that a reviewer needs the trail to trust the result.
 
@@ -64,14 +64,14 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+Before handing back, hand the trail to an hc agent from another vendor than the one that did the work per **hc-dispatch** (Agy `gemini-4-neon-high` when Claude or Codex did it, Codex high when Agy did). Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the routing table in **hc-dispatch**.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
-Every reply for a run that produced a trail ends with an "Attention" section. Lead with the reviewer's model on its own line (`reviewed by <model>`), then list each flag pointing to specific rows or moments. "No flags" is a valid value. The model name is not.
+Every reply for a run that produced a trail ends with a「需要你留意」section. Lead with the reviewer on its own line (`复核：<代理与模型>`), then list each flag in Chinese, pointing to specific rows or moments. 「没有需要留意的」 is a valid value. The reviewer line is not optional.
 
 ## Reviewing the trail
 
