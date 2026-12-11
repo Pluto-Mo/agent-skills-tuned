@@ -1,42 +1,36 @@
 ---
 name: implement-spec
-description: "在代码中实现 /to-spec 和 /to-tickets 的产出。"
+description: "按 to-tickets 写出的任务图实现一整件事：可做的任务并行派给 hc 里的代理，各自一个工作树，中控逐个验收、提交、并进集成分支，最后整体审查、开 PR。"
 disable-model-invocation: true
 ---
 
-你已经获得一份 spec。这份 spec 应该有与之关联的 tickets，说明如何实现它。
+你已经有一份计划或 spec，以及 to-tickets 写出的任务文件（默认在 `.hoshin/tickets/<feature-slug>/`）。
 
-Issue tracker 应当已经提供给你。如果没有，就告诉用户运行 `/setup-matt-pocock-skills`。
+目标是在单个 **集成分支** 上实现整件事，并把每个任务的状态改成已完成。
 
-目标是在单个 **integration branch** 上实现整个 spec，并按 issue tracker 关闭工作的方式解决每一个 ticket。
+任务不是步骤清单，而是一个 **任务图**，带前置依赖。所以始终存在一条 **frontier**：前置已完成、还没人认领的任务。
 
-tickets 不是步骤清单，而是一个 **task graph**，其中包含 blocking relationships。这意味着始终存在一个由可领取 tickets 组成的 **frontier**。
-
-每个 subagent 都必须使用全新的 context window 启动。
-
-与 subagents 的通信应当简洁。主要通过 **context pointers** 通信：指向 spec、tickets、research notes 和之前的 commits。不要重复 pointers 已经提供的信息。
-
-在可能的情况下，**implementer subagents** 应当在 background 中运行，以获得最大并发度。
+分工按 **hc-dispatch**：后端、跨模块的任务给 Codex（xhigh），前端、UI 的任务给 Kimi；每个代理一个全新会话。和代理的沟通要简洁，主要靠 **指针**：指向 spec、任务文件、调研笔记、之前的提交。不要重复指针已经给出的信息。
 
 ## 步骤
 
-1. 阅读 spec 和 tickets，理解 task graph。
+1. 读 spec 和任务文件，理解任务图。
 
-2. （可选）使用一个 **exploration subagent** 完成 tickets 所需的探索，即相关的 codebase files 或 external documentation。确保 exploration subagent 能够保存文件：它应当把 Markdown notes 保存到 repo 外、所有后续 subagents 都能访问的目录。这样 **implementer subagents** 就能专注于实现，而不必重复探索。
+2. （可选）派一个只读调研代理（hc-dispatch 的调研角色）做任务共用的探索：相关代码文件、外部文档。让它把 Markdown 笔记存到工作树外、后续代理都能读到的位置（项目有 `.hoshin/` 时放 `.hoshin/research/`）。这样实现代理就能专注实现，不重复探索。
 
-3. 创建 integration branch。如果 issue tracker 通过 PRs 关闭工作，或用户要求开 PR，就在第 5 步的首次合并之后打开一个 draft PR（不领先于 main 的 branch 无法开 PR），并标记它会关闭 spec 和 tickets。
+3. 从项目的权威主干（先 fetch）建集成分支和它的工作树。
 
-4. 使用 **implementer subagents** 实现每个 ticket，每个 subagent 都在自己的 worktree 和 branch 上工作。每个 implementer subagent：
-   - 开始前确认其 worktree 基于 integration branch，若不是则 reset 到它上面；
-   - 调用 Skill 工具并指定 `tdd` 来构建 ticket；
-   - 在报告完成前，把 integration branch 的 tip 合并进自己的 branch
+4. 对 frontier 上的每个任务，起一个实现代理，各自一个从集成分支拉出的工作树。任务书按 hc-dispatch 的模板写，第一行读 poteto-mode 的 `worker.md`；要求它：
+   - 开工前确认工作树基于集成分支最新的提交；
+   - 按 **tdd** 技能的节奏做：先写失败的测试，再实现；
+   - 只改不提交，在工作树根写报告。
 
-5. 每个 **implementer subagent** 完成后，使用一个 **merger subagent** 把它的工作合并到 integration branch。
+5. 每个代理回报完成后，中控验收：读报告和 diff，自己跑检查。通过就在它的工作树里按事切分提交，再并进集成分支；没通过就把问题写成新任务书，交给一个新会话返修。
 
-6. 如果这改变了可用 tickets 的 **frontier**，就启动更多 **implementer subagents** 处理新的 tickets。这样可以获得最大并发度。
+6. 每并进一个任务，重新计算 frontier；有新解锁的任务就再起代理，保持最大并发。
 
-7. 所有 tickets 完成后，在 integration branch 上调用 Skill 工具并指定 `code-review`。在单个 **implementer subagent** 中修复 code review 提出的所有问题。
+7. 全部任务完成后，对集成分支跑 **mp-code-review**（两条轴各一个全新的 Agy 会话）。要修的问题交给一个新的实现会话。
 
-8. 如果存在 draft PR，把它标记为 ready for review。否则，按 issue tracker 关闭工作的方式解决每个 ticket，并报告 integration branch。
+8. 按 **pr** 技能开 PR（不是草稿），中文一句话标题。合并要用户明确授权：做到可合并为止，在汇报里单独列一行。
 
-9. 清理所有 **implementer subagent** 的 worktrees。
+9. 验收完 `hc kill` 掉所有代理，清理它们的工作树。

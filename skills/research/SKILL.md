@@ -1,12 +1,14 @@
 ---
 name: research
-description: 对照高可信一手来源调研问题，并把发现保存为仓库中的 Markdown 文件。适用于用户想调研主题、收集文档或 API 事实，或把阅读工作委托给后台代理时。
+description: 对照高可信一手来源调研问题，把发现写成带出处的 Markdown。读的活交给 hc 里的只读代理，自己继续干别的。适用于用户想调研主题、收集文档或 API 事实、看一个开源项目怎么做，或把阅读工作委托出去时。
 ---
 
-启动一个 **background agent** 做 research，这样你可以在它阅读时继续工作。使用全新的 context window 启动它。
+按 **hc-dispatch** 起一个只读调研代理（默认 Agy `gemini-4-neon-high`，代码仓库类的调研用 Codex high），全新会话。它在读的时候你继续干别的，用 `hc wait` 或等它 `hc send` 回来。
 
 它的工作：
 
-1. 对照 **primary sources** 调研问题：official docs、source code、specs、first-party APIs，而不是二手解读。每个 claim 都要追溯到拥有该事实的 source。
-2. 把 findings 写入一个 Markdown 文件，并为每个 claim 标注 source。
-3. 保存到 repo 既有的 notes 位置；匹配现有 convention。如果没有 convention，就放在合理位置并说明路径。
+1. 对照 **一手来源** 调研问题：官方文档、源代码、规范、第一方 API，而不是二手解读。每个结论都要追溯到拥有该事实的来源；打不开、核实不了的出处直接删掉。
+2. 把发现写进一个 Markdown 文件，每个结论标出处，结论和推测分开写（推测标「推」）。
+3. 存放位置：项目有 `.hoshin/` 时放 `.hoshin/research/<主题>.md`（只留本机）；否则沿用仓库已有的笔记位置，没有就放工作树外并说明路径。调研笔记不进仓库，除非用户要它成为项目文档。
+
+收回来后你自己读一遍，挑出会改变当前决定的那几条，在回复里用中文讲清楚，附文件路径。

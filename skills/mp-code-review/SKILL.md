@@ -1,6 +1,6 @@
 ---
 name: mp-code-review
-description: "从固定点（commit、branch、tag 或 merge-base）开始，按 Standards（代码是否符合本仓库记录的编码标准？）和 Spec（代码是否符合来源 issue/spec 的要求？）两个轴线审查变更。两个审查会在并行子代理中运行，并并排报告。适用于用户想审查 branch、PR、进行中的变更，或要求“review since X”时。"
+description: "从固定点（commit、branch、tag 或 merge-base）开始，按 Standards（是否符合本仓库记录的规范）和 Spec（是否做对了要做的事）两个轴线审查变更。两条轴各交给 hc 里一个全新的异厂商审查会话，并排报告。适用于用户想审查 branch、PR、进行中的变更，或要求“review since X”时。"
 ---
 
 对用户提供的 fixed point 与 `HEAD` 之间的 diff 做双轴 review：
@@ -8,15 +8,13 @@ description: "从固定点（commit、branch、tag 或 merge-base）开始，按
 - **Standards**：代码是否符合这个 repo 记录下来的 coding standards？
 - **Spec**：代码是否忠实实现来源 issue / spec？
 
-两个轴线都作为**并行 sub-agents**运行，避免互相污染 context；然后这个 skill 聚合它们的 findings。每个 sub-agent 都要使用全新的 context window 启动。
-
-Issue tracker 应该已经提供给你；如果没有，请让用户运行 `/setup-matt-pocock-skills`。
+两个轴线各交给 hc 里一个全新的审查会话并行运行（按 **hc-dispatch**：默认 Agy `gemini-4-neon-high`；作者是 Agy 时用 Codex high），避免互相污染 context；然后这个 skill 聚合它们的 findings。审查只审不改。
 
 ## 流程
 
 ### 1. 确定 fixed point
 
-用户说的任何内容都是 fixed point：commit SHA、branch name、tag、`main`、`HEAD~5` 等。如果用户没有指定，就询问。
+用户说的任何内容都是 fixed point：commit SHA、branch name、tag、`main`、`HEAD~5` 等。用户没有指定时，用当前分支和项目权威主干（先 fetch，如 `starixs/main`）的 merge-base，并在报告里写明。
 
 先捕获一次 diff command：`git diff <fixed-point>...HEAD`（three-dot，因此比较对象是 merge-base）。同时用 `git log <fixed-point>..HEAD --oneline` 记录 commits 列表。
 
@@ -26,14 +24,14 @@ Issue tracker 应该已经提供给你；如果没有，请让用户运行 `/set
 
 按以下顺序寻找来源 spec：
 
-1. Commit messages 中的 issue references（`#123`、`Closes #45`、GitLab `!67` 等），按 tracker doc 中的 workflow 获取。
+1. 这次改动的 PR 正文、commit messages 里引用的 issue，以及 `.hoshin/tickets/` 下对应的任务文件。
 2. 用户作为 argument 传入的 path。
-3. `docs/`、`specs/` 或 `.scratch/` 下与 branch name 或 feature 匹配的 spec 文件。
-4. 如果什么都找不到，询问用户 spec 在哪里。如果用户说没有 spec，**Spec** sub-agent 跳过并报告 “no spec available”。
+3. `docs/`、`specs/`、`shell/specs/`、`.hoshin/` 下与 branch name 或 feature 匹配的规范或面页。
+4. 都没有时，用 **in-your-own-words** 从 commits 和对话里写出一段意图，作为 Spec 轴的依据，并在报告里标明「意图是推断的」。不去问用户。
 
 ### 3. 找到 standards 来源
 
-搜索 repo 中所有记录代码应该如何写的文件。当 `CODING_STANDARDS.md` 或 `CONTRIBUTING.md` 存在时，必须列入清单。
+搜索 repo 中所有记录代码应该如何写的文件：`AGENTS.md`（及子目录的 `AGENTS.md`）、按改动路径触发的 `REVIEW.md` 条目、界面规范（如 `shell/src/ui/DESIGN.md`）、`GLOSSARY.md`、`docs/adr/`；`CODING_STANDARDS.md` 或 `CONTRIBUTING.md` 存在时也列入。
 
 在 repo 自己记录的 standards 之外，Standards 轴线始终带有下面的 **smell baseline**：一组固定的 Fowler code smells（_Refactoring_ 第 3 章），即使 repo 没有任何约定也适用。有两条规则：
 
@@ -55,29 +53,29 @@ Issue tracker 应该已经提供给你；如果没有，请让用户运行 `/set
 - **Middle Man**：class 或 function 基本只是在继续委托。-> 删掉它，直接调用真实目标。
 - **Refused Bequest**：subclass 或 implementer 忽略或 override 了继承来的大部分内容。-> 去掉 inheritance，使用 composition。
 
-### 4. 并行启动两个 sub-agents
+### 4. 并行启动两个审查会话
 
-把两个 sub-agent 调用一起发出，在前台运行，并聚合它们返回的报告。
+按 hc-dispatch 同时起两个会话，各自一份任务书，用 `hc wait` 等两边都回来，再聚合报告。两份任务书都加上：每条发现附可复跑的命令或引用的代码行；没核实过的不报。
 
-**Standards sub-agent prompt** 包含：
+**Standards 任务书** 包含：
 
 - 完整 diff command 和 commit list。
 - Step 3 中找到的 standards-source files 列表，**以及 Step 3 的 smell baseline 全文**；sub-agent 没有其他方式读取它。
-- Brief："Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- Brief："Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Write in Chinese, under 600 characters per file group."
 
-**Spec sub-agent prompt** 包含：
+**Spec 任务书** 包含：
 
 - Diff command 和 commit list。
 - Spec 的 path 或已获取内容。
-- Brief："Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- Brief："Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Write in Chinese, concise."
 
-如果缺少 spec，跳过 Spec sub-agent，并在最终报告中说明。
+
 
 ### 5. 汇总
 
-在 `## Standards` 和 `## Spec` headings 下展示两个 reports，可原样或轻微清理。**不要**合并或重新排序 findings；这两个轴线刻意保持分离（见 _为什么是两条轴线_）。
+在 `## 规范（Standards）` 和 `## 意图（Spec）` headings 下展示两个 reports，可原样或轻微清理。**不要**合并或重新排序 findings；这两个轴线刻意保持分离（见 _为什么是两条轴线_）。
 
-最后用一行总结：每个轴线的 findings 总数，以及每个轴线内最严重的问题（如果有）。不要跨轴线选一个总冠军；分离就是为了避免这种 reranking。
+每条发现我先判断「修 / 记 / 不改」并标在条目后。最后用一行总结：每个轴线的 findings 总数，以及每个轴线内最严重的问题（如果有）。不要跨轴线选一个总冠军；分离就是为了避免这种 reranking。
 
 ## 为什么是两条轴线
 
