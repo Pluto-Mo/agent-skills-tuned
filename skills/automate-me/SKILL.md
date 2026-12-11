@@ -1,10 +1,12 @@
 ---
 name: automate-me
-description: "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill + unslop, optionally pulling fresh evidence from recent transcripts."
+description: "Use for \"automate me\"、「把我的做事方式沉淀下来」「更新土豆姐模式」「从聊天记录里调优技能」, or wanting agents to follow how the user works. Mines recent transcripts (across projects when asked), then revises the tuned poteto-mode, memory and skills with the evidence; writes Chinese."
 disable-model-invocation: true
 ---
 
 # Automate me
+
+**我们的版本**：用户的个人模式就是调优版 **poteto-mode**（`~/Documents/code/agent-skills-tuned/skills/poteto-mode`），不另建 `<handle>-mode`。这个技能的产出是三样东西：对 poteto-mode「不可让步」「我们的沉淀」各节的修订；新的或要更正的记忆条目；该做成结构（脚本、钩子、lint、技能）的反复纠正。全部用中文写。
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
@@ -28,7 +30,7 @@ Update mode changes the rest of the flow:
 
 ### 1. Mine their history
 
-Locate the active workspace's transcripts before fanning out. Use only that workspace's directory. Don't glob across every project's directory. That crosses workspace boundaries and reads private chats from unrelated projects. Where they live depends on your harness:
+Locate the active workspace's transcripts before fanning out. By default use only that workspace's directory. When the user asks to look across projects, include every project under the harness's transcript root, and say so. First extract the user-typed messages with a small script into a TSV (date, project, text), dropping agent relays, continuation summaries and pasted reports, so miners read data, not raw JSONL. Where they live depends on your harness:
 
 - **Cursor:** the system prompt names the workspace's `agent-transcripts/` directory under `~/.cursor/projects/`.
 - **Claude Code:** `~/.claude/projects/<slug>/*.jsonl`, where `<slug>` is the workspace path with every character that isn't a letter or digit turned into "-".
@@ -36,7 +38,7 @@ Locate the active workspace's transcripts before fanning out. Use only that work
 - **Codex:** `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`. Keep only files whose first line has `payload.cwd` equal to the workspace path.
 - **Other harnesses:** the harness's session directory for this workspace.
 
-Survey recent agent conversations within that scope for recurring patterns. Run multiple parallel subagents across slices of history (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill. Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
+Survey recent agent conversations within that scope for recurring patterns. Run parallel miners across slices of history (e.g. the last 4-6 weeks, split into 3 slices so each has enough material), as read-only hc agents per the routing table in **hc-dispatch**, or as fresh built-in contexts when the user asks to keep the run in this session. Each slice mining subagent reads transcripts from the workspace-scoped path the parent provides, looks for the signals below, and returns a short structured list of patterns it saw with evidence pointers. Default signals worth hunting:
 
 - Response preferences (length, tone, format, "dumb it down" corrections)
 - Delegation habits (subagents, models, specialized workflows, parallelism)
@@ -48,6 +50,8 @@ Survey recent agent conversations within that scope for recurring patterns. Run 
 Cross-check across slices before elevating a signal. Patterns seen in 2+ slices are high-confidence. Lone signals are weak and usually get dropped.
 
 ### 2. Ask the user directly
+
+When the user is away (auto mode, a goal, or told not to wait), do not ask: write the rounds you would have asked, with options and your recommended answer plus evidence, into the report, and proceed on the recommendations.
 
 Mining misses intent that hasn't come up yet. Use your structured-question tool (structured multi-choice: `AskQuestion` in Cursor, `AskUserQuestion` in Claude Code, `question` in OpenCode) rather than asking the user to type from scratch. If your harness has none, ask in chat with numbered options.
 
@@ -72,6 +76,8 @@ The **poteto-mode** skill shows the shape. Read it for granularity. Don't copy i
 
 ### 4. Draft the skill
 
+In our setup, step 4 edits the tuned poteto-mode in place (its triggers, autonomy, reply and lessons sections) and its 「我们的沉淀」columns, rather than creating a new skill. Durable facts and corrections go to memory, project rules to the project's AGENTS.md through a PR, upper-layer judgments to `.hoshin/`. The placement rules below apply only when the user asks for a separate mode skill.
+
 Use your skill-authoring skill (`create-skill`) to author the skill. Placement:
 
 - Path: preserve an existing mode skill's category. For a new mode, use `<skills>/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `<skills>/<handle>-mode/SKILL.md` in the project, or the user-level skill folder if the user prefers a personal skill. `<skills>` is your harness's skill folder from step 0.
@@ -88,7 +94,7 @@ Show the draft to the user and take feedback. Expect multiple iterations. Cut ru
 
 ### 6. Land it
 
-Work in a worktree off main. Commit and open a PR. Don't push to main directly.
+Commit each revision to `~/Documents/code/agent-skills-tuned` as its own commit (English message, the why in the body); skillshare already links it to every agent. No PR for personal skills. Report in Chinese: what changed, the evidence, and the calls only the user can make (conflicting rules, scope questions).
 
 ## Guardrails
 
