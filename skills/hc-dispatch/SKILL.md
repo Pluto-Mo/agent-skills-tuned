@@ -18,9 +18,9 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 | 角色 | 默认 | 档位 | 同一任务书两次没过检查 |
 |---|---|---|---|
 | 中控：规划、判断、验收、提交 | 本会话（Claude） | 会话设定 | — |
-| 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.2-sol` | xhigh | Fable 5.2（hc 里的 claude） |
+| 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.2-sol` | high；难的升 xhigh | Fable 5.2（hc 里的 claude） |
 | 代码委托，前端、UI | Kimi `kimi-code/k3.1-pro` | 默认 | Opus 5.5 xhigh；再不过 → Fable 5.2 |
-| 文字与判断委托（方案、文档、调研结论） | Opus 5.5（hc 里的 claude） | xhigh | Fable 5.2 |
+| 文字与判断委托（方案、文档、调研结论） | Opus 5.5（hc 里的 claude） | high | Fable 5.2 |
 | 机械小改、批量同构编辑（swarm worker）、comment-sicko | Codex `gpt-6.2-sol` | medium | 升到 high |
 | 验证、真站跑批、盯守、测试跑分 | Agy `gemini-4-neon-medium` | medium | — |
 | 单个 PR 的独立审查（每个 PR 一个全新会话） | Agy `gemini-4-neon-high` | high | — |
@@ -30,7 +30,7 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 
 **Fable 5.2 是例外**。评审面板之外，它只在两种情况下跑：用户为这件事点名要它；或者同一份任务书用默认模型跑了两次都没过检查。上 Fable 时在汇报里写明是哪一种。任务难不构成理由。
 
-**按活调档**：从角色的默认档位出发，最难、最微妙的活升一档（到 xhigh 为止），例行的活降一到两档。面板席位保持表里的档位。
+**按活调档**：从角色的默认档位出发，派之前想一下这件活属于哪一档。升到 xhigh：正确性判定藏在细节里（计数、匹配、状态机、并发、幂等）、跨模块重构、审查已经打回过一次的返修。降到 medium：机械小改、照着已有样子写的小工具。面板席位保持表里的档位。pstack 的默认是 xhigh，但它的档位是按 Opus 定的；Codex 的 high 已经够大多数实现用。
 
 **多厂商是这里的优势**：Claude（Anthropic）、Codex（OpenAI）、Agy（Google）、Kimi（Moonshot）是四家。凡是技能要求「another vendor」，就选和被评对象不同厂商的代理；评审不评自己厂商的产物：作者是 Agy 时单审改用 Codex high，面板去掉同厂商的席位、补 Kimi。只剩同厂商可用时，在报告里写明「同厂商，未做异厂商核验」。
 
@@ -40,7 +40,7 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 
 ```bash
 # Codex（完全访问，不停在逐条确认上；档位必须显式给，config.toml 里默认是 medium）
-hc run --bg --rm --name <名> --cwd <工作树> codex --no-daemon -s danger-full-access -a never -m gpt-6.2-sol -c model_reasoning_effort=xhigh "<任务书>"
+hc run --bg --rm --name <名> --cwd <工作树> codex --no-daemon -s danger-full-access -a never -m gpt-6.2-sol -c model_reasoning_effort=<high|xhigh|medium> "<任务书>"
 
 # Kimi（起来后等「Trust this folder」，按回车，就绪后再 send 任务书）
 hc run --bg --rm --name <名> --cwd <工作树> ~/.kimi-code/bin/kimi --auto -m kimi-code/k3.1-pro
