@@ -1,74 +1,101 @@
 ---
 name: domain-modeling
-description: 构建并打磨项目的领域模型。适用于讨论 codebase 术语、编写或编辑 GLOSSARY.md，或记录或编辑 ADR。
+description: 构建并打磨项目的工程领域模型：一份把「产品里的词 ↔ 代码里的名字 ↔ 界面上的字」对齐的 GLOSSARY.md，加上难以逆转的工程决定（ADR）。和 hoshin 互补：hoshin 管上层判断（立场、前提、面、取舍），只留本机；这里管工程层的共同语言，进仓库给所有代理和同事看。适用于讨论 codebase 术语、给类型/表/模块/界面文案起名、发现同一个东西有几种叫法、编写或编辑 GLOSSARY.md、记录或编辑 ADR。
 ---
 
-# 领域建模
+# 领域建模（工程层）
 
-在设计过程中主动构建并打磨项目的 domain model。这是 *active* discipline：挑战术语、发明 edge-case scenarios，并在概念成形的当下写入 glossary 和 decisions。
+在设计和实现过程中主动构建并打磨项目的 domain model。这是 *active* discipline：挑战术语、发明 edge-case scenarios，并在概念成形的当下写入 glossary 和 decisions。
+
+## 和 hoshin 的分工
+
+两套东西管不同的层，互相引用，不互相抄。
+
+| | hoshin（上层） | domain-modeling（工程层） |
+|---|---|---|
+| 管什么 | 立场、产品前提、一个场景怎么做、取舍：**为什么、做不做** | 共同语言、对象在代码里叫什么、难以逆转的工程决定：**叫什么、怎么落** |
+| 谁拍板 | 用户（AI 推荐、上抛） | AI 自己定（架构、命名、模块边界由 AI 负责） |
+| 放在哪 | `.hoshin/`，只留本机；世界模型（如 `shell/specs/CAREER_WORLD.md`）进仓库 | 仓库根 `GLOSSARY.md`、`docs/adr/`，进仓库 |
+| 谁读 | 用户和主会话 | 所有代理（Codex、Kimi、Agy 在工作树里都读得到）、同事、以后的自己 |
+
+接口规则：
+
+- **产品概念以世界模型为准**。GLOSSARY 里一个词的「是什么」直接链接世界模型的对应节，不重新定义；GLOSSARY 只补世界模型故意不管的那部分：它在代码里叫什么、在界面上叫什么、哪些叫法别用。
+- **往上抛，不在下层消化**。词的含义一旦牵涉产品判断（这是不是同一个东西、该不该让用户看见、两种场景该不该分开），那是上层的事：在 `.hoshin/inbox/` 新建一条上抛消息（落在哪层哪格、建议、证据等级），工程上先按推荐的读法继续，不停下来等。
+- **往下落**。hoshin 页上一个工程判断定下来以后（比如 `.hoshin/arch-boundaries.md` 里某条边界被用户认了），如果它满足下面 ADR 的三个条件，就写成一条 ADR 进仓库，注明来源页和日期。这样代码代理和同事也能看到「为什么这样」，hoshin 页继续只留本机。
 
 ## 文件结构
 
-多数 repos 只有一个 context：
-
 ```text
 /
-|- GLOSSARY.md
+|- GLOSSARY.md        → 一份，按领域分小节（如：网申引擎 / 岗位库 / 投递台 / 账号计费）
 |- docs/
 |  `- adr/
-|     |- 0001-event-sourced-orders.md
-|     `- 0002-postgres-for-write-model.md
-`- src/
+|     |- 0001-model-loop-execution.md
+|     `- 0002-…
+`- packages/ …
 ```
 
-如果 root 有 `GLOSSARY-MAP.md`，说明 repo 有多个 contexts。map 指向每个 context 的位置：
+默认只有一个根 `GLOSSARY.md`，用小节分领域。只有当两个 context 对**同一个词有不同含义**时，才拆成 `GLOSSARY-MAP.md` 加各自的 `GLOSSARY.md`（见 [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md)）。
 
-```text
-/
-|- GLOSSARY-MAP.md
-|- docs/
-|  `- adr/                          -> system-wide decisions
-`- src/
-   |- ordering/
-   |  |- GLOSSARY.md
-   |  `- docs/adr/                  -> context-specific decisions
-   `- billing/
-      |- GLOSSARY.md
-      `- docs/adr/
-```
-
-按需懒创建文件：只有在有内容要写时才创建。如果没有 `GLOSSARY.md`，当第一个 term 被解决时创建它。如果没有 `docs/adr/`，当第一个 ADR 需要出现时创建它。
+按需懒创建：没有 `GLOSSARY.md` 时，第一个 term 被敲定时创建；没有 `docs/adr/` 时，第一个 ADR 出现时创建。
 
 ## Session 期间
 
 ### 对照术语表质询
 
-当用户使用的术语与 `GLOSSARY.md` 中既有语言冲突时，立即指出。"Your glossary defines 'cancellation' as X, but you seem to mean Y - which is it?"
+当用户、任务书或代码里用的词与 `GLOSSARY.md` 冲突时，立即指出：「GLOSSARY 里『申请』是 X，你这里说的像是 Y——是哪一个？」
 
 ### 打磨模糊用语
 
-当用户使用模糊或过载术语时，提出一个精确的 canonical term。"You're saying 'account' - do you mean the Customer or the User? Those are different things."
+当一个词模糊或过载时，提出一个精确的 canonical term：「你说的『记录』，是一份申请，还是申请里的一次流程运行？这是两个东西。」
 
 ### 讨论具体场景
 
-讨论 domain relationships 时，用具体场景做压力测试。发明能探测 edge cases 的场景，迫使用户精确定义概念之间的 boundaries。
+讨论 domain relationships 时，用具体场景做压力测试。发明能探测 edge cases 的场景，逼出概念之间的边界：「同一个岗位投了两次，第二次重新填表——这是一份申请还是两份？」
 
 ### 与代码交叉对照
 
-当用户描述某事如何工作时，检查代码是否同意。如果发现矛盾，要指出："Your code cancels entire Orders, but you just said partial cancellation is possible - which is right?"
+当有人描述某事如何工作时，检查代码是否同意。发现矛盾要指出：「你说投出之后就不能改，但这段重试逻辑会重写已投出申请的答案——哪个对？」
+
+### 三处对齐：产品词 ↔ 代码名 ↔ 界面字
+
+这是工程上最值钱的一步。一个概念敲定时，同时记下它在三处的名字：
+
+- 产品里叫什么（链接世界模型）；
+- 代码里叫什么（类型、表、模块、函数前缀）；
+- 界面上给用户看到的字。
+
+三处不一致不一定是错（界面可以更口语），但必须是**有意的**，并写在 GLOSSARY 里。没写下来的不一致，就是下一次误读、下一个重复实现的来源。
 
 ### 就地更新 GLOSSARY.md
 
-当一个 term 被解决时，立刻更新 `GLOSSARY.md`。不要批量攒到最后；随着概念出现就捕获。使用 [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md) 中的格式。
+当一个 term 被敲定时，立刻更新 `GLOSSARY.md`。不要批量攒到最后；随着概念出现就捕获。使用 [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md) 中的格式。
 
-`GLOSSARY.md` 必须完全不包含 implementation details。不要把 `GLOSSARY.md` 当 spec、scratch pad 或 implementation decisions 的仓库。它只是一份 glossary。
+`GLOSSARY.md` 必须完全不包含 implementation details。它不是 spec、不是 scratch pad、也不是放实现决定的地方。它只是一份 glossary。
+
+### 让词汇表能被检查
+
+词汇表写完不算完，要让它在工程里起作用：
+
+- **命名从这里取**：新的类型、表、模块、界面文案，名字先查 GLOSSARY；没有就先定词、写进去，再起名。
+- **派活时带上**：给 hc 代理的任务书里（见 **hc-dispatch**），列出这次涉及的 GLOSSARY 词条（只列词和一句定义），让所有代理用同一套词。
+- **`_别用_` 可以变成检查**：某个别用的叫法反复混进代码或界面文案时，用 **correct** 技能把它做成一条 lint 或 grep 检查，报错信息里写明该用哪个词。
 
 ### 谨慎提议 ADR
 
-只有以下三项都成立时，才提出创建 ADR：
+只有以下三项都成立时，才写 ADR：
 
-1. **Hard to reverse** - 之后改变主意的成本有意义
-2. **Surprising without context** - 未来读者会疑惑 "why did they do it this way?"
-3. **The result of a real trade-off** - 确实存在替代方案，而你基于具体理由选择了其中一个
+1. **Hard to reverse**：之后改变主意的成本有意义
+2. **Surprising without context**：未来读者看到代码会问「为什么要这样做？」
+3. **The result of a real trade-off**：确实存在替代方案，而你基于具体理由选择了其中一个
 
-缺少任一项就跳过 ADR。使用 [ADR-FORMAT.md](./ADR-FORMAT.md) 中的格式。
+缺少任一项就跳过 ADR。使用 [ADR-FORMAT.md](./ADR-FORMAT.md) 中的格式。工程决定由我负责，写 ADR 不需要先问用户；涉及产品取舍的决定不写 ADR，上抛到 hoshin。
+
+## 不停下来等
+
+auto 模式和 /goal 等自动任务里：
+
+- 质询、打磨、场景测试照做，但用户不在时不等回答：按推荐的读法敲定，写进 GLOSSARY 时在该词条末尾标「（推，待确认）」，汇报里列一行。
+- 拿不准一个词属于哪个领域小节时，按代码所在的包推断，不问。
+- 只有牵涉产品判断的分歧上抛到 `.hoshin/inbox/`，其余都自己定。
