@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""把工作树加进 Agy 的信任列表，免得新工作树每次都停在「Do you trust the contents of this project?」。
+Agy 只认 settings.json 里 trustedWorkspaces 的完全相同路径，所以每个新工作树都要加。只加自己开的工作树。
+用法：agy-trust <工作树路径>...
+"""
+import json, os, sys
+
+SETTINGS = os.path.expanduser('~/.gemini/antigravity-cli/settings.json')
+
+def main(paths):
+    if not paths:
+        sys.exit('用法：agy-trust <工作树路径>...')
+    with open(SETTINGS, encoding='utf-8') as f:
+        settings = json.load(f)
+    trusted = settings.setdefault('trustedWorkspaces', [])
+    added = [p for p in (os.path.realpath(p) for p in paths) if p not in trusted]
+    trusted.extend(added)
+    tmp = SETTINGS + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(settings, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, SETTINGS)
+    print(f'[agy-trust] 已信任 {len(added)} 个新路径' + (': ' + ', '.join(added) if added else ''))
+
+main(sys.argv[1:])

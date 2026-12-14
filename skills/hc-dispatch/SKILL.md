@@ -49,7 +49,8 @@ hc run --bg --rm --name <名> --cwd <工作树> ~/.kimi-code/bin/kimi --auto -m 
 hc keys <名> enter && hc send <名> "<任务书>"
 
 # Agy（带 --dangerously-skip-permissions，不停在权限确认上；档位写在模型名里）
-hc run --bg --rm --name <名>-review --cwd <工作树> agy --dangerously-skip-permissions --model gemini-4-neon-high --mode auto -i "<任务书>"
+# Agy 只信任 settings.json 里完全相同的路径，新工作树会停在「Do you trust」：起之前先 agy-trust
+~/Documents/code/agent-skills-tuned/skills/hc-dispatch/scripts/agy-trust <工作树> && hc run --bg --rm --name <名>-review --cwd <工作树> agy --dangerously-skip-permissions --model gemini-4-neon-high --mode auto -i "<任务书>"
 
 # hc 里的 claude（Opus 5.5 / Fable 5.2，auto 权限模式）
 hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-opus-5-5 --effort xhigh --permission-mode auto "<任务书>"
