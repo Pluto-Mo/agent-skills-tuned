@@ -19,7 +19,8 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 |---|---|---|---|
 | 中控：规划、判断、验收、提交 | 本会话（Claude） | 会话设定 | — |
 | 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.3-astra` | high；难的升 xhigh | Fable 5.2（hc 里的 claude） |
-| 代码委托，前端、UI | Kimi `kimi-code/k3.1-pro` | 默认 | Opus 5.5 xhigh；再不过 → Fable 5.2 |
+| 代码委托，前端、UI（实现、重构、改版） | Opus 5.5（hc 里的 claude） | xhigh | Fable 5.2 |
+| 前端改完后的校验（跑起来截图核对、对照 DESIGN.md 挑问题，不改代码） | Kimi `kimi-code/k3.1-pro` | 默认 | — |
 | 文字与判断委托（方案、文档、调研结论） | Opus 5.5（hc 里的 claude） | high | Fable 5.2 |
 | 机械小改、批量同构编辑（swarm worker）、comment-sicko | Codex `gpt-6.3-astra` | medium | 升到 high |
 | 验证、真站跑批、盯守、测试跑分 | Agy `gemini-4-neon-medium` | medium | — |
