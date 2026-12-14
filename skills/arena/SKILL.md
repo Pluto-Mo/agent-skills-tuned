@@ -17,7 +17,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the review-panel row of the routing table per **hc-dispatch**: by default Fable 5.2 high (hc `claude`), Codex `gpt-6.2-sol` high, and Agy `gemini-4-neon-xhigh`, three vendors. For a UI or front-end artifact, put Kimi `k3.1-pro` in place of Codex. Drop a seat whose agent is unavailable, keep at least two runners, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive.
+3. Pick the runners from the review-panel row of the routing table per **hc-dispatch**: by default the three seats that row lists, three vendors. For a UI or front-end artifact, put Kimi `k3.1-pro` in place of Codex. Drop a seat whose agent is unavailable, keep at least two runners, and say so. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out

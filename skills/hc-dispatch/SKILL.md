@@ -18,14 +18,14 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 | 角色 | 默认 | 档位 | 同一任务书两次没过检查 |
 |---|---|---|---|
 | 中控：规划、判断、验收、提交 | 本会话（Claude） | 会话设定 | — |
-| 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.2-sol` | high；难的升 xhigh | Fable 5.2（hc 里的 claude） |
+| 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.3-astra` | high；难的升 xhigh | Fable 5.2（hc 里的 claude） |
 | 代码委托，前端、UI | Kimi `kimi-code/k3.1-pro` | 默认 | Opus 5.5 xhigh；再不过 → Fable 5.2 |
 | 文字与判断委托（方案、文档、调研结论） | Opus 5.5（hc 里的 claude） | high | Fable 5.2 |
-| 机械小改、批量同构编辑（swarm worker）、comment-sicko | Codex `gpt-6.2-sol` | medium | 升到 high |
+| 机械小改、批量同构编辑（swarm worker）、comment-sicko | Codex `gpt-6.3-astra` | medium | 升到 high |
 | 验证、真站跑批、盯守、测试跑分 | Agy `gemini-4-neon-medium` | medium | — |
 | 单个 PR 的独立审查（每个 PR 一个全新会话） | Agy `gemini-4-neon-high` | high | — |
-| 评审面板：arena 评审、interrogate 对抗方、mp-code-review 的两轴、show-me-your-work 复核、设计比稿 | Fable 5.2 high + Codex `gpt-6.2-sol` high + Agy `gemini-4-neon-xhigh` | 见左 | — |
-| 只读调研、架构讲解（how、why、research） | Agy `gemini-4-neon-high` 或 Codex high | high | — |
+| 评审面板：arena 评审、interrogate 对抗方、mp-code-review 的两轴、show-me-your-work 复核、设计比稿 | Fable 5.2 high + Codex `gpt-6.3-astra` high + Agy `gemini-4-neon-xhigh` | 见左 | — |
+| 只读调研、架构讲解、术语与参考梳理（how、why、research、reframe） | Agy `gemini-4-neon-high` 或 Codex `gpt-6.3-astra` high | high | — |
 | 语料挖掘（recall、automate-me 的分片） | Agy `gemini-4-neon-medium` | medium | — |
 | 一两条命令能查清的事实 | 我自己查 | — | — |
 
@@ -41,7 +41,7 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 
 ```bash
 # Codex（完全访问，不停在逐条确认上；档位必须显式给，config.toml 里默认是 medium）
-hc run --bg --rm --name <名> --cwd <工作树> codex --no-daemon -s danger-full-access -a never -m gpt-6.2-sol -c model_reasoning_effort=<high|xhigh|medium> "<任务书>"
+hc run --bg --rm --name <名> --cwd <工作树> codex --no-daemon -s danger-full-access -a never -m gpt-6.3-astra -c model_reasoning_effort=<high|xhigh|medium> "<任务书>"
 
 # Kimi（起来后等「Trust this folder」，按回车，就绪后再 send 任务书）
 hc run --bg --rm --name <名> --cwd <工作树> ~/.kimi-code/bin/kimi --auto -m kimi-code/k3.1-pro
