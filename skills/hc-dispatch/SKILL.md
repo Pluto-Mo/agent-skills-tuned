@@ -75,7 +75,7 @@ hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-fable-5-2 
 已定决策：<相关的 docs/adr、.hoshin 页、记忆，一条一句和路径；派活前 rg 过；没有就写「已查，无」>
 验收：<可证伪的完成判据；要跑的命令和期望输出>
 回归测试：<改了行为就要带的那条用例>
-评判口径：<项目的主次指标；career-agent-stack：完成度第一，token 第二（上游 usage 四类分列），积分不作依据；不给模型设任何预算或上限>
+评判口径：<项目的主次指标，按项目记忆或 AGENTS.md 填；没有就省>
 硬规则：在本地按事提交（一个提交一件事），回报前 git status 必须干净；不推送、不开 PR；<项目额外红线>
 回报：用中文；做完 hc send <Lead> "done: <一句话 + 报告路径>"；卡住 hc send <Lead> "stuck: <卡在哪 + 证据>"
 Lead address: $HC_TERMINAL_ID
