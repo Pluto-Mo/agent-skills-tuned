@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Automate me
 
-**我们的版本**：用户的个人模式就是调优版 **poteto-mode**（`~/Documents/code/agent-skills-tuned/skills/poteto-mode`），不另建 `<handle>-mode`。这个技能的产出是三样东西：对 poteto-mode「不可让步」「我们的沉淀」各节的修订；新的或要更正的记忆条目；该做成结构（脚本、钩子、lint、技能）的反复纠正。全部用中文写。
+**我们的版本**：用户的个人模式就是调优版 **poteto-mode**（`~/Documents/code/agent-skills-tuned/skills/poteto-mode`），不另建 `<handle>-mode`。这个技能的产出先按归属分流，再落到各自的位置：跨项目都成立的工作方式，修订 poteto-mode（它是所有工作的顶层入口，只收这一类）；某个项目或领域专属的做法，进那个项目的技能或 AGENTS.md（经 PR）；事实、项目决定和更正，进记忆；反复出现的纠正做成结构（脚本、钩子、lint、技能、类型检查）。拿不准归属的，按项目专属处理。全部用中文写。
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
@@ -76,7 +76,7 @@ The **poteto-mode** skill shows the shape. Read it for granularity. Don't copy i
 
 ### 4. Draft the skill
 
-In our setup, step 4 edits the tuned poteto-mode in place (its triggers, autonomy, reply and lessons sections) and its 「我们的沉淀」columns, rather than creating a new skill. Durable facts and corrections go to memory, project rules to the project's AGENTS.md through a PR, upper-layer judgments to `.hoshin/`. The placement rules below apply only when the user asks for a separate mode skill.
+In our setup, step 4 first sorts each finding by where it belongs. Only cross-project working conventions edit the tuned poteto-mode in place (its triggers, autonomy, reply and lessons sections) and its 「我们的沉淀」columns, rather than creating a new skill; poteto-mode is the top-level entry for all work, so a rule about one project's engine, bench or metric never goes there (2026-12-16 correction). Durable facts and corrections go to memory, project rules to the project's AGENTS.md through a PR, upper-layer judgments to `.hoshin/`. The placement rules below apply only when the user asks for a separate mode skill.
 
 Use your skill-authoring skill (`create-skill`) to author the skill. Placement:
 
