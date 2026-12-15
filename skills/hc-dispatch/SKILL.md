@@ -20,7 +20,7 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 | 角色 | 默认 | 档位 | 同一任务书两次没过检查 |
 |---|---|---|---|
 | 中控：规划、判断、验收、提交、系统评估 | 本会话（Claude） | 会话设定 | — |
-| 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.3-astra` | high；难的升 xhigh | Fable 5.2（hc 里的 claude） |
+| 代码委托（feature、refactoring、bug fix、perf、hillclimb），后端、跨模块 | Codex `gpt-6.3-astra` | medium（用户 12-16 定：平常干活不用 xhigh） | 升到 high；再不过上 Fable 5.2（hc 里的 claude） |
 | 代码委托，前端、UI（实现、重构、改版） | Opus 5.5（hc 里的 claude） | xhigh | Fable 5.2 |
 | 前端改完后的校验（跑起来截图核对、对照 DESIGN.md 挑问题，不改代码） | Kimi `kimi-code/k3.1-pro` | 默认 | — |
 | 文字与判断委托（方案、文档、调研结论） | Opus 5.5（hc 里的 claude） | high | Fable 5.2 |
@@ -34,7 +34,7 @@ description: 派活给 hc 终端里的代理（Codex、Kimi、Agy、hc 里的 cl
 
 **Fable 5.2 是例外**。评审面板之外，它只在两种情况下跑：用户为这件事点名要它；或者同一份任务书用默认模型跑了两次都没过检查。上 Fable 时在汇报里写明是哪一种。任务难不构成理由。
 
-**按活调档**：从角色的默认档位出发，派之前想一下这件活属于哪一档。升到 xhigh：正确性判定藏在细节里（计数、匹配、状态机、并发、幂等）、跨模块重构、审查已经打回过一次的返修。降到 medium：机械小改、照着已有样子写的小工具。面板席位保持表里的档位。pstack 的默认是 xhigh，但它的档位是按 Opus 定的；Codex 的 high 已经够大多数实现用。
+**按活调档**：Codex 写代码默认 medium，跨模块重构、状态机这类难活也先用 medium；同一份任务书两次没过检查才升 high，不主动上 xhigh（用户 12-16 定）。评审面板、只读调研这类判断活保持表里的档位。其他代理从角色的默认档位出发。
 
 **多厂商是这里的优势**：Claude（Anthropic）、Codex（OpenAI）、Agy（Google）、Kimi（Moonshot）是四家。凡是技能要求「another vendor」，就选和被评对象不同厂商的代理；评审不评自己厂商的产物：作者是 Agy 时单审改用 Codex high，面板去掉同厂商的席位、补 Kimi。只剩同厂商可用时，在报告里写明「同厂商，未做异厂商核验」。
 
