@@ -61,7 +61,7 @@ hc run --bg --rm --name <名> --cwd <工作树> claude --model claude-fable-5-2 
 
 起之前：`codex login status`、`agy usage` 看一眼（Agy 应是用户指定的账号）。起之后：看状态栏核对实际模型，不是指定的就 kill 重起。起法报模型名不存在：不再用这个名字，换表里同一家最接近的模型或档位，并在汇报里说明。并行的每个代理一个独立工作树（`git worktree add`），不共享写同一个目录。新工作树里代理问「信任此目录」，直接回车。
 
-**起完要核实真的在干活，再对用户说「在跑」。** `hc ls` 的 live 不算数：起后 1～2 分钟内 `hc read <名>` 看屏幕上有工具调用或「Working / Meandering」这类进行中标记。两种常见假开工：进程一启动就退出（`hc ls` 里查不到）；停在确认框上（hc 里的 claude 带 bypassPermissions 起时首次会弹「Bypass Permissions」确认，`hc keys <名> down enter` 选「Yes, I accept」）。用 Monitor 盯开工时，判据是屏幕上的进行中标记，不是状态字段。
+**起完要核实真的在干活，再对用户说「在跑」。** `hc ls` 的 live 不算数：起后 1～2 分钟内 `hc read <名>` 看屏幕上有工具调用或「Working / Meandering」这类进行中标记。两种常见假开工：进程一启动就退出（`hc ls` 里查不到）；停在确认框上（hc 里的 claude 带 bypassPermissions 起时首次会弹「Bypass Permissions」确认，`hc keys <名> down enter` 选「Yes, I accept」）。用 Monitor 盯开工时，判据是屏幕上的进行中标记，不是状态字段。起代理用 `scripts/hc-start <名字> <工作目录> <命令…>`：它等到屏幕出现进行中标记才返回，启动即退出时自动重起一次，hc 里的 claude 的 Bypass 确认框会自动接受。
 
 ## 任务书模板
 

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 起一个 hc 代理，并等到屏幕上真的出现进行中标记再返回；进程启动即退出时重起一次。
+# 用法：hc-start <名字> <工作目录> <hc run 之后的命令与参数...>
+# 退出码：0 已开工；1 两次都没开工（打印最后一屏）。
+set -u
+name=$1; cwd=$2; shift 2
+WAIT_TRIES=60   # 每 3 秒查一次，最多 3 分钟
+for attempt in 1 2; do
+  hc run --bg --rm --name "$name" --cwd "$cwd" "$@" >/dev/null || exit 1
+  for _ in $(seq 1 $WAIT_TRIES); do
+    if ! hc ls 2>/dev/null | jq -e --arg n "$name" '.terminals[]|select(.name==$n)' >/dev/null; then
+      echo "[hc-start] $name exited before working (attempt $attempt)" >&2; break
+    fi
+    screen=$(hc read "$name" 2>/dev/null)
+    if grep -q "Bypass Permissions" <<<"$screen" && grep -q "Yes, I accept" <<<"$screen"; then hc keys "$name" down enter >/dev/null; fi
+    if grep -qE "Working|Ran |esc to interrupt|⏺" <<<"$screen"; then echo "[hc-start] $name working"; exit 0; fi
+    sleep 3
+  done
+  hc ls 2>/dev/null | jq -e --arg n "$name" '.terminals[]|select(.name==$n)' >/dev/null && { echo "[hc-start] $name alive but no work marker:" >&2; hc read "$name" | tail -8 >&2; exit 1; }
+done
+echo "[hc-start] $name failed to start twice" >&2; exit 1
