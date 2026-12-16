@@ -13,7 +13,7 @@ for attempt in 1 2; do
     fi
     screen=$(hc read "$name" 2>/dev/null)
     if grep -q "Bypass Permissions" <<<"$screen" && grep -q "Yes, I accept" <<<"$screen"; then hc keys "$name" down enter >/dev/null; fi
-    if grep -qE "Working|Ran |esc to interrupt|⏺" <<<"$screen"; then echo "[hc-start] $name working"; exit 0; fi
+    if grep -qE "Working|Ran |esc to interrupt|⏺|Thought for|Running commands" <<<"$screen"; then echo "[hc-start] $name working"; exit 0; fi
     sleep 3
   done
   hc ls 2>/dev/null | jq -e --arg n "$name" '.terminals[]|select(.name==$n)' >/dev/null && { echo "[hc-start] $name alive but no work marker:" >&2; hc read "$name" | tail -8 >&2; exit 1; }
