@@ -1,12 +1,22 @@
 #!/usr/bin/env bash
 # 起一个 hc 代理，并等到屏幕上真的出现进行中标记再返回；进程启动即退出时重起一次。
 # 用法：hc-start <名字> <工作目录> <hc run 之后的命令与参数...>
-# 退出码：0 已开工；1 两次都没开工（打印最后一屏）。
+# 退出码：0 已开工；1 两次都没开工（打印最后一屏）；2 会挂到别的项目的会话下，没有启动。
+# 会话恢复后 HC_TERMINAL_ID 可能是隔壁会话的编号，代理会挂错地方。用 HC_LEAD=<自己的地址> 指定。
 set -u
 name=$1; cwd=$2; shift 2
+lead=${HC_LEAD:-${HC_TERMINAL_ID:-}}
+repo=$(dirname "$(git -C "$cwd" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)")
+if [ -n "$lead" ] && [ -d "$repo/.git" ]; then
+  lead_cwd=$(hc ls | jq -r --arg a "$lead" '.terminals[]|select(.address==$a)|.cwd')
+  case "$lead_cwd/" in "$repo"/*|"$repo"-worktrees/*) ;; *)
+    echo "[hc-start] $name not started: $lead works in ${lead_cwd:-?}, not $repo. Set HC_LEAD to one of:" >&2
+    hc ls | jq -r --arg r "$repo" '.terminals[]|select(.cwd==$r and .parent==null)|"  \(.address) \(.status) \(.where)"' >&2; exit 2;;
+  esac
+fi
 WAIT_TRIES=60   # 每 3 秒查一次，最多 3 分钟
 for attempt in 1 2; do
-  hc run --bg --rm --name "$name" --cwd "$cwd" "$@" >/dev/null || exit 1
+  hc run --bg --rm ${lead:+--parent "$lead"} --name "$name" --cwd "$cwd" "$@" >/dev/null || exit 1
   for _ in $(seq 1 $WAIT_TRIES); do
     if ! hc ls 2>/dev/null | jq -e --arg n "$name" '.terminals[]|select(.name==$n)' >/dev/null; then
       echo "[hc-start] $name exited before working (attempt $attempt)" >&2; break
